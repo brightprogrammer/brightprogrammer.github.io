@@ -1,6 +1,6 @@
 {{- $all := .Site.Data.findings.findings | default slice -}}
 {{- $cwes := .Site.Data.cwe | default dict -}}
-{{- $labels := dict "reported" "reported" "patch-sent" "patch sent" "fix-posted" "fix posted" "merged" "merged" "stable" "in stable" "cve" "CVE" -}}
+{{- $labels := dict "reported" "reported" "patch-sent" "patch sent" "reviewed" "reviewed" "fix-posted" "fix posted" "merged" "merged" "stable" "in stable" "cve" "CVE" -}}
 {{- $sections := slice (dict "kind" "security" "title" "Security bugs") (dict "kind" "bug" "title" "Findings") -}}
 <style>
 .findings-summary { margin: 0.5rem 0 1rem; }
