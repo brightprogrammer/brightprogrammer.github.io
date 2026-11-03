@@ -1,0 +1,117 @@
+{{- $all := .Site.Data.findings.findings | default slice -}}
+{{- $cwes := .Site.Data.cwe | default dict -}}
+{{- $labels := dict "reported" "reported" "patch-sent" "patch sent" "fix-posted" "fix posted" "merged" "merged" "stable" "in stable" "cve" "CVE" -}}
+{{- $sections := slice (dict "kind" "security" "title" "Security bugs") (dict "kind" "bug" "title" "Findings") -}}
+<style>
+.findings-summary { margin: 0.5rem 0 1rem; }
+.findings td.status { white-space: nowrap; }
+.finding-status { display: inline-block; padding: 0 0.35rem; border: 1px solid var(--border); background: var(--chrome); font-family: var(--font-mono); font-size: 0.85em; }
+.finding-status.st-merged, .finding-status.st-stable, .finding-status.st-cve { background: rgb(var(--accent-rgb) / 0.15); }
+.finding-note { display: block; font-size: 0.88em; color: rgb(var(--text-rgb) / 0.75); }
+.findings-wrap { overflow-x: auto; }
+.findings td.links a { display: block; white-space: nowrap; }
+.findings td.type a { display: block; }
+.findings-controls { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0.45rem 0.55rem; border: 1px solid var(--border); background: var(--chrome); }
+.findings-controls label { white-space: nowrap; }
+.findings-controls select { font: inherit; margin-left: 0.3rem; }
+</style>
+{{- $softwares := slice -}}
+{{- range $all }}{{ if not (in $softwares .software) }}{{ $softwares = $softwares | append .software }}{{ end }}{{ end -}}
+<p class="findings-summary"><strong>{{ len $all }}</strong> public findings in <strong>{{ len $softwares }}</strong> {{ cond (eq (len $softwares) 1) "project" "projects" }}.</p>
+<form class="findings-controls" id="findings-controls" hidden onsubmit="return false">
+  <label>Order projects by
+    <select id="findings-project-order">
+      <option value="index">Default</option>
+      <option value="name">Name (A to Z)</option>
+      <option value="count">Most findings</option>
+      <option value="newest">Latest finding</option>
+    </select>
+  </label>
+  <label>Order findings by
+    <select id="findings-row-order">
+      <option value="desc">Newest first</option>
+      <option value="asc">Oldest first</option>
+    </select>
+  </label>
+</form>
+{{- range $sections }}
+{{- $kind := .kind }}
+{{- $items := where $all "kind" $kind }}
+<h2 id="{{ $kind }}">{{ .title }}</h2>
+{{- if not $items }}
+<p><em>None public yet.</em></p>
+{{- else }}
+<div class="findings-projects">
+{{- $sw := slice }}
+{{- range $items }}{{ if not (in $sw .software) }}{{ $sw = $sw | append .software }}{{ end }}{{ end }}
+{{- range $i, $name := $sw }}
+{{- $rows := sort (where $items "software" $name) "date" "desc" }}
+<section class="findings-project" data-index="{{ $i }}" data-name="{{ lower $name }}" data-count="{{ len $rows }}" data-newest="{{ (index $rows 0).date }}">
+<h3>{{ $name }}</h3>
+<div class="findings-wrap">
+<table class="findings">
+  <thead><tr><th>Date</th><th>Finding</th><th>Type</th><th>Status</th><th>Credit</th><th>Links</th></tr></thead>
+  <tbody>
+  {{- range $rows }}
+    <tr data-date="{{ .date }}">
+      <td>{{ .date }}</td>
+      <td>{{ .title }}{{ with .note }}<span class="finding-note">{{ . }}</span>{{ end }}</td>
+      <td class="type">{{ range .cwe }}{{ $id := printf "%v" . }}{{ $c := index $cwes $id }}{{ if not $c }}{{ warnf "findings: CWE-%s is not in data/cwe.toml" $id }}{{ end }}<a href="https://cwe.mitre.org/data/definitions/{{ $id }}.html" title="CWE-{{ $id }}: {{ with $c }}{{ .name }}{{ end }}">CWE-{{ $id }}{{ with $c }} {{ .short }}{{ end }}</a>{{ else }}&ndash;{{ end }}</td>
+      <td class="status"><span class="finding-status st-{{ .status }}">{{ index $labels .status | default .status }}</span></td>
+      <td>{{ .credit }}</td>
+      <td class="links">{{ range .links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+</div>
+</section>
+{{- end }}
+</div>
+{{- end }}
+{{- end }}
+<script>
+(function () {
+  var form = document.getElementById("findings-controls");
+  if (!form) return;
+  var projectOrder = document.getElementById("findings-project-order");
+  var rowOrder = document.getElementById("findings-row-order");
+  var KEY = "findings-order";
+
+  function compareProjects(a, b, by) {
+    var d = a.dataset, e = b.dataset;
+    if (by === "name") return d.name.localeCompare(e.name);
+    if (by === "count") return (e.count - d.count) || (d.index - e.index);
+    if (by === "newest") return e.newest.localeCompare(d.newest) || (d.index - e.index);
+    return d.index - e.index;
+  }
+
+  function apply() {
+    var by = projectOrder.value, dir = rowOrder.value;
+    document.querySelectorAll(".findings-projects").forEach(function (box) {
+      Array.prototype.slice.call(box.children)
+        .sort(function (a, b) { return compareProjects(a, b, by); })
+        .forEach(function (p) { box.appendChild(p); });
+    });
+    document.querySelectorAll(".findings tbody").forEach(function (body) {
+      Array.prototype.slice.call(body.rows)
+        .sort(function (a, b) {
+          var c = a.dataset.date.localeCompare(b.dataset.date);
+          return dir === "asc" ? c : -c;
+        })
+        .forEach(function (r) { body.appendChild(r); });
+    });
+    try { localStorage.setItem(KEY, JSON.stringify({ p: by, r: dir })); } catch (err) {}
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved) { projectOrder.value = saved.p || "index"; rowOrder.value = saved.r || "desc"; }
+  } catch (err) {}
+
+  projectOrder.addEventListener("change", apply);
+  rowOrder.addEventListener("change", apply);
+  form.hidden = false;
+  apply();
+})();
+</script>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" role="img" aria-labelledby="title desc">
+  <title id="title">Powered by NixOS 88x31 badge</title>
+  <desc id="desc">A retro web button for NixOS with a blue lambda and serif text.</desc>
+  <rect x="0.5" y="0.5" width="87" height="30" fill="#f5f5f5" stroke="#333"/>
+  <rect x="1.5" y="1.5" width="22" height="28" fill="#5277c3" stroke="#3a5a9b"/>
+  <text x="12.5" y="21" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#7ebae4">&#955;</text>
+  <text x="28" y="12.5" font-family="Georgia, 'Times New Roman', serif" font-size="6.2" fill="#333">POWERED BY</text>
+  <text x="28" y="23" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill="#3a5a9b">NIXOS</text>
+</svg>

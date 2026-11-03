@@ -1,0 +1,15 @@
+# CWE (MITRE Common Weakness Enumeration) names used by data/findings.toml.
+# Key = the CWE number. "name" is the official CWE name (shown on hover),
+# "short" is the label shown in the table. Page: https://cwe.mitre.org/data/definitions/<N>.html
+
+[20]
+short = "Improper Input Validation"
+name = "Improper Input Validation"
+
+[78]
+short = "OS Command Injection"
+name = "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+
+[617]
+short = "Reachable Assertion"
+name = "Reachable Assertion"

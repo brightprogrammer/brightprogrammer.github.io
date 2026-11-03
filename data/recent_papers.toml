@@ -1,4 +1,8 @@
 [[papers]]
+title = "Agentic Concolic Execution (ConcoLLMic)"
+url = "https://srg.doc.ic.ac.uk/publications/26-concollmic-sp.html"
+
+[[papers]]
 title = "Testing Storage-System Correctness: Challenges, Fuzzing Limitations, and AI-Augmented Opportunities"
 url = "https://arxiv.org/abs/2602.02614"
 

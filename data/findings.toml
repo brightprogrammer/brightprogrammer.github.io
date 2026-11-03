@@ -1,0 +1,66 @@
+# One [[findings]] entry per bug. Add a bug here only after it is public
+# (the report or the patch is on the project's list or tracker).
+#
+# kind   : "security" (a CVE, or the maintainers call it a security issue) or "bug"
+# status : "reported" | "patch-sent" | "fix-posted" | "merged" | "stable" | "cve"
+# credit : what the project credits, for example "Reported-by, Tested-by" or "Author"
+# cwe    : list of CWE numbers (names are in data/cwe.toml), for example [78]
+# links  : any number of { name = "...", url = "..." } entries, shown in this order
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "A bad sector size in the superblock reaches an assertion at mount"
+cwe = [617]
+status = "fix-posted"
+credit = "Reported-by, Tested-by"
+date = "2026-11-02"
+note = "Fixed by Qu Wenruo's patch \"btrfs: return error immediately for btrfs_validate_super()\"."
+links = [
+  { name = "my report", url = "https://lore.kernel.org/linux-btrfs/20261102233041.310900-1-smish149@asu.edu/T/#u" },
+  { name = "Qu Wenruo's fix", url = "https://lore.kernel.org/linux-btrfs/7350d541824422978116bfb536d2c7bc68cbb826.1793664043.git.wqu@suse.com/" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "A simple-quota status item without the SIMPLE_QUOTA bit causes a BUG at mount"
+cwe = [20, 617]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-02"
+note = "Patch 1/2 of \"btrfs: tree-checker: reject simple quota metadata without SIMPLE_QUOTA\"."
+links = [
+  { name = "patch 1/2", url = "https://lore.kernel.org/linux-btrfs/20261103034932.1790235-2-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261103034932.1790235-1-smish149@asu.edu/" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "The tree-checker accepts an extent owner ref without the SIMPLE_QUOTA bit"
+cwe = [20, 617]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-02"
+note = "Patch 2/2 of the same series. syzbot saw both symptoms in 2024, without a reproducer."
+links = [
+  { name = "patch 2/2", url = "https://lore.kernel.org/linux-btrfs/20261103034932.1790235-3-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261103034932.1790235-1-smish149@asu.edu/" },
+  { name = "syzbot (WARNING)", url = "https://syzkaller.appspot.com/bug?extid=d7d1fc7e21835ca19219" },
+  { name = "syzbot (BUG)", url = "https://syzkaller.appspot.com/bug?extid=4983e68a6d77180bfe33" },
+]
+
+[[findings]]
+software = "Rizin"
+kind = "bug"
+title = "The winedbg debug plugin passes a file path to a shell command without escaping it"
+cwe = [78]
+status = "patch-sent"
+credit = "Reporter, Author"
+date = "2026-10-22"
+note = "Not treated as a security issue by the maintainers: rizin can already run shell commands."
+links = [
+  { name = "issue #6952", url = "https://github.com/rizinorg/rizin/issues/6952" },
+  { name = "PR #6954", url = "https://github.com/rizinorg/rizin/pull/6954" },
+]
