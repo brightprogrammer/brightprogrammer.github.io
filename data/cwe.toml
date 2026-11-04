@@ -13,3 +13,15 @@ name = "Improper Neutralization of Special Elements used in an OS Command ('OS C
 [617]
 short = "Reachable Assertion"
 name = "Reachable Assertion"
+
+[193]
+short = "Off-by-one Error"
+name = "Off-by-one Error"
+
+[682]
+short = "Incorrect Calculation"
+name = "Incorrect Calculation"
+
+[843]
+short = "Type Confusion"
+name = "Access of Resource Using Incompatible Type ('Type Confusion')"

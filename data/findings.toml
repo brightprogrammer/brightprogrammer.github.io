@@ -2,7 +2,8 @@
 # (the report or the patch is on the project's list or tracker).
 #
 # kind   : "security" (a CVE, or the maintainers call it a security issue) or "bug"
-# status : "reported" | "patch-sent" | "reviewed" | "fix-posted" | "merged" | "stable" | "cve"
+# status : "reported" | "patch-sent" | "reviewed" | "fix-posted" | "in-next" | "merged" | "stable" | "cve"
+#          ("in-next" = accepted into the subsystem tree for the next release; "merged" = in mainline)
 # credit : what the project credits, for example "Reported-by, Tested-by" or "Author"
 # cwe    : list of CWE numbers (names are in data/cwe.toml), for example [78]
 # links  : any number of { name = "...", url = "..." } entries, shown in this order
@@ -12,13 +13,14 @@ software = "Linux kernel · btrfs"
 kind = "bug"
 title = "A bad sector size in the superblock reaches an assertion at mount"
 cwe = [617]
-status = "fix-posted"
+status = "in-next"
 credit = "Reported-by, Tested-by"
 date = "2026-11-02"
-note = "Fixed by Qu Wenruo's patch \"btrfs: return error immediately for btrfs_validate_super()\"."
+note = "Fixed by Qu Wenruo's patch \"btrfs: return error immediately for btrfs_validate_super()\", in btrfs for-next with my Reported-by and Tested-by."
 links = [
   { name = "my report", url = "https://lore.kernel.org/linux-btrfs/20261102233041.310900-1-smish149@asu.edu/T/#u" },
   { name = "Qu Wenruo's fix", url = "https://lore.kernel.org/linux-btrfs/7350d541824422978116bfb536d2c7bc68cbb826.1793664043.git.wqu@suse.com/" },
+  { name = "commit in for-next", url = "https://github.com/btrfs/linux/commit/9754b305f05e3cac67d51191ec47930ebbbd5d9a" },
 ]
 
 [[findings]]
@@ -26,11 +28,12 @@ software = "Linux kernel · btrfs"
 kind = "bug"
 title = "A simple-quota status item without the SIMPLE_QUOTA bit causes a BUG at mount"
 cwe = [20, 617]
-status = "reviewed"
+status = "in-next"
 credit = "Author"
 date = "2026-11-02"
-note = "Patch 1/2 of \"btrfs: tree-checker: reject simple quota metadata without SIMPLE_QUOTA\". v2 after review by Qu Wenruo; Reviewed-by: Qu Wenruo."
+note = "Patch 1/2 of \"btrfs: tree-checker: reject simple quota metadata without SIMPLE_QUOTA\". v2 after review by Qu Wenruo; Reviewed-by: Qu Wenruo. In btrfs for-next."
 links = [
+  { name = "commit in for-next", url = "https://github.com/btrfs/linux/commit/b6fe8c8d98ade66190a38c002c6e2e499b98fad5" },
   { name = "v2 patch 1/2", url = "https://lore.kernel.org/linux-btrfs/20261103061021.2213691-2-smish149@asu.edu/" },
   { name = "Reviewed-by", url = "https://lore.kernel.org/linux-btrfs/55887917-f5ef-4932-8081-1ea4986a62bb@gmx.com/" },
   { name = "v2 series", url = "https://lore.kernel.org/linux-btrfs/20261103061021.2213691-1-smish149@asu.edu/" },
@@ -42,11 +45,12 @@ software = "Linux kernel · btrfs"
 kind = "bug"
 title = "The tree-checker accepts an extent owner ref without the SIMPLE_QUOTA bit"
 cwe = [20, 617]
-status = "reviewed"
+status = "in-next"
 credit = "Author"
 date = "2026-11-02"
-note = "Patch 2/2 of the same series; Reviewed-by: Qu Wenruo. syzbot saw both symptoms in 2024, without a reproducer."
+note = "Patch 2/2 of the same series; Reviewed-by: Qu Wenruo. In btrfs for-next. syzbot saw both symptoms in 2024, without a reproducer."
 links = [
+  { name = "commit in for-next", url = "https://github.com/btrfs/linux/commit/9040576186f0e436db9932035ec861fcfa25a02a" },
   { name = "v2 patch 2/2", url = "https://lore.kernel.org/linux-btrfs/20261103061021.2213691-3-smish149@asu.edu/" },
   { name = "Reviewed-by", url = "https://lore.kernel.org/linux-btrfs/b2c34370-3a6d-4864-8093-654288885616@gmx.com/" },
   { name = "v2 series", url = "https://lore.kernel.org/linux-btrfs/20261103061021.2213691-1-smish149@asu.edu/" },
@@ -67,4 +71,61 @@ note = "Not treated as a security issue by the maintainers: rizin can already ru
 links = [
   { name = "issue #6952", url = "https://github.com/rizinorg/rizin/issues/6952" },
   { name = "PR #6954", url = "https://github.com/rizinorg/rizin/pull/6954" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "Simple quotas misread non-skinny tree blocks and warn on subvolume deletion, snapshots and balance"
+cwe = [843]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-04"
+note = "Patch 1/5 of \"btrfs: owner refs and tree blocks\". A valid filesystem (mkfs -O ^skinny-metadata + simple quotas) is enough."
+links = [
+  { name = "patch 1/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-2-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "The tree-checker accepts inline and keyed refs that do not match the extent type"
+cwe = [20]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-04"
+note = "Patches 2/5 and 3/5 of the same series (hardening): a corrupted ref aborted a transaction later instead of being refused at read."
+links = [
+  { name = "patch 2/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-3-smish149@asu.edu/" },
+  { name = "patch 3/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-4-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
+]
+
+[[findings]]
+software = "btrfs-progs"
+kind = "bug"
+title = "mkfs and btrfs check do not count non-skinny tree blocks in simple quotas"
+cwe = [682]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-04"
+note = "Patch 4/5 of the same series."
+links = [
+  { name = "patch 4/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-5-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
+]
+
+[[findings]]
+software = "btrfs-progs"
+kind = "bug"
+title = "btrfstune --remove-simple-quota corrupts the extent items of non-skinny tree blocks"
+cwe = [843, 193]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-04"
+note = "Patch 5/5 of the same series."
+links = [
+  { name = "patch 5/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-6-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
 ]
