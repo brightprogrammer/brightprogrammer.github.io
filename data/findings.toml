@@ -81,9 +81,10 @@ cwe = [843]
 status = "patch-sent"
 credit = "Author"
 date = "2026-11-04"
-note = "Patch 1/5 of \"btrfs: owner refs and tree blocks\". A valid filesystem (mkfs -O ^skinny-metadata + simple quotas) is enough."
+note = "Patch 1/5 of \"btrfs: owner refs and tree blocks\". A valid filesystem (mkfs -O ^skinny-metadata + simple quotas) is enough. Reviewed-by: Boris Burkov."
 links = [
   { name = "patch 1/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-2-smish149@asu.edu/" },
+  { name = "Reviewed-by", url = "https://lore.kernel.org/linux-btrfs/20261104191350.GA3301639@zen.localdomain/" },
   { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
 ]
 
@@ -95,10 +96,12 @@ cwe = [20]
 status = "patch-sent"
 credit = "Author"
 date = "2026-11-04"
-note = "Patches 2/5 and 3/5 of the same series (hardening): a corrupted ref aborted a transaction later instead of being refused at read."
+note = "Patches 2/5 and 3/5 of the same series (hardening): a corrupted ref aborted a transaction later instead of being refused at read. Reviewed-by: Boris Burkov on both."
 links = [
   { name = "patch 2/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-3-smish149@asu.edu/" },
   { name = "patch 3/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-4-smish149@asu.edu/" },
+  { name = "Reviewed-by 2/5", url = "https://lore.kernel.org/linux-btrfs/20261104192415.GD3301639@zen.localdomain/" },
+  { name = "Reviewed-by 3/5", url = "https://lore.kernel.org/linux-btrfs/20261104192902.GE3301639@zen.localdomain/" },
   { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
 ]
 
@@ -110,8 +113,10 @@ cwe = [682]
 status = "patch-sent"
 credit = "Author"
 date = "2026-11-04"
-note = "Patch 4/5 of the same series."
+note = "Patch 4/5 of the same series. v2 as suggested by Boris Burkov in his review; Reviewed-by: Boris Burkov."
 links = [
+  { name = "v2", url = "https://lore.kernel.org/linux-btrfs/20261104213045.3029012-1-smish149@asu.edu/" },
+  { name = "Reviewed-by", url = "https://lore.kernel.org/linux-btrfs/20261104192151.GC3301639@zen.localdomain/" },
   { name = "patch 4/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-5-smish149@asu.edu/" },
   { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
 ]
@@ -124,8 +129,38 @@ cwe = [843, 193]
 status = "patch-sent"
 credit = "Author"
 date = "2026-11-04"
-note = "Patch 5/5 of the same series."
+note = "Patch 5/5 of the same series. Reviewed-by: Boris Burkov."
 links = [
   { name = "patch 5/5", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-6-smish149@asu.edu/" },
+  { name = "Reviewed-by", url = "https://lore.kernel.org/linux-btrfs/20261104191859.GB3301639@zen.localdomain/" },
   { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261104102323.4090290-1-smish149@asu.edu/" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "A balance after a failed balance commit hits a BUG_ON() in btrfs_balance()"
+cwe = [617]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-05"
+note = "Patch 1/2 of \"btrfs: balance item fixes\". A valid filesystem is enough when one memory allocation fails. Fixes the open syzbot report; Cc stable 4.1+."
+links = [
+  { name = "patch 1/2", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-2-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-1-smish149@asu.edu/" },
+  { name = "syzbot", url = "https://syzkaller.appspot.com/bug?extid=dc9291cf132691aeb478" },
+]
+
+[[findings]]
+software = "Linux kernel · btrfs"
+kind = "bug"
+title = "The balance item size is not checked, so a short item is read past its end at mount"
+cwe = [20, 130]
+status = "patch-sent"
+credit = "Author"
+date = "2026-11-05"
+note = "Patch 2/2 of the same series (hardening): the tree-checker now refuses a balance item with the wrong size."
+links = [
+  { name = "patch 2/2", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-3-smish149@asu.edu/" },
+  { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-1-smish149@asu.edu/" },
 ]

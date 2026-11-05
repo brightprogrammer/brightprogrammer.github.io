@@ -25,3 +25,7 @@ name = "Incorrect Calculation"
 [843]
 short = "Type Confusion"
 name = "Access of Resource Using Incompatible Type ('Type Confusion')"
+
+[130]
+short = "Length Parameter Inconsistency"
+name = "Improper Handling of Length Parameter Inconsistency"

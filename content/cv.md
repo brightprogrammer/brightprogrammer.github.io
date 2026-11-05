@@ -16,16 +16,18 @@ contacts:
     url: "https://github.com/brightprogrammer"
 
 experience:
-  - org: "Arizona State University"
-    role: "PhD, Computer Science (Cybersecurity)"
+  - org: "Arizona State University · SEFCOM"
+    role: "PhD Student, Computer Science (Cybersecurity)"
     period: "2025.07 – Present"
     points:
-      - "Currently underway — details to follow."
+      - "Advised by [Ruoyu (Fish) Wang](https://ruoyuwang.me/) at [SEFCOM](https://sefcom.asu.edu), the Laboratory of Security Engineering for Future Computing."
+      - "Research in systems and software security."
+      - "Working towards kernel file system drivers more secure and resilient."
   - org: "RevEng.AI, Binary AI LTD"
     role: "Software Consultant"
     period: "2024.06 – 2025.07"
     points:
-      - "Fully develop and maintain software plugins for Rizin, Cutter, Radare2 & Iaito reverse engineering tools."
+      - "Develop and maintain software plugins for Rizin, Cutter, Radare2 & Iaito reverse engineering tools."
       - "Keep up with the fast, ongoing changes in RevEng.AI's API and features."
       - "Weekly meetings to sync ideas between different plugin maintainers and the RevEng.AI team."
   - org: "RizinOrg"
@@ -90,6 +92,7 @@ education:
     role: "Ph.D., Computer Science (Cybersecurity)"
     period: "2025.07 – Present"
     points:
+      - "Advisor: [Ruoyu (Fish) Wang](https://ruoyuwang.me/) · [SEFCOM](https://sefcom.asu.edu)."
       - "Doctoral research in systems & software security."
   - org: "Birla Institute of Technology"
     role: "B.Sc. (Hons.) Mathematics & Computing — Dept. of Mathematics"
