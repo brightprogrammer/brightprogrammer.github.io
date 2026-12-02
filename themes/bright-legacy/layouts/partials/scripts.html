@@ -2,6 +2,12 @@
   <script src="{{ "js/slideshow.js" | relURL }}" defer></script>
 {{- end }}
 
+{{- if .Page.Scratch.Get "needsAsciinema" }}
+  <link rel="stylesheet" href="{{ "vendor/asciinema/asciinema-player.css" | relURL }}">
+  <script src="{{ "vendor/asciinema/asciinema-player.min.js" | relURL }}" defer></script>
+  <script src="{{ "js/asciinema.js" | relURL }}" defer></script>
+{{- end }}
+
 {{- $content := .Content | default "" -}}
 {{- $needsMermaid := false -}}
 {{- if .Params.mermaid -}}

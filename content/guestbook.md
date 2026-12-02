@@ -20,3 +20,7 @@ Use a real email address. Disposable mail domains may be ignored.
 {{< guestbook name="Quadroli" url="http://limisi.srht.site" date="2026-06-17" >}}
 First one here 🙂‍↕️
 {{< /guestbook >}}
+
+{{< guestbook name="hackolympus" url="https://hackolympus.com/" date="2026-12-02" >}}
+"Making Agents Work For You" was a cool blog post series.
+{{< /guestbook >}}

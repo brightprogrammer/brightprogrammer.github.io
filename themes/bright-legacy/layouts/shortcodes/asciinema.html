@@ -1,0 +1,12 @@
+{{- /*
+  Embeds an asciinema recording (.cast) with the vendored player.
+
+  {{< asciinema src="/data/writing-harness/session.cast" rows="30" >}}
+
+  src  : path to the .cast file (required)
+  rows : height of the player in terminal rows (default 30)
+*/ -}}
+{{- .Page.Scratch.Set "needsAsciinema" true -}}
+<div class="asciinema"
+     data-src="{{ .Get "src" | relURL }}"
+     data-rows="{{ .Get "rows" | default "30" }}"></div>
