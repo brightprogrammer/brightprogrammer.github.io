@@ -379,7 +379,9 @@ even a crashing run leaves one behind.
 #### The Report
 
 `buzz-analyze` turns the index and the trace into plain english text using fixed templates. No llm is involved in generating
-feedback, so the feedback is always accurate. This is what I envision the final output to look like :
+this feedback. Everything in it comes straight from the compiler and from what actually happened when the probe ran. So
+for the agent, this report is god's gospel. It doesn't have to question it, double check it, or reason about whether
+it's right. It only has to decide what to do about it. This is what I envision the final output to look like :
 
 ```
 rz_bin_open_buf(bin=0x5020, buf=<RzBuffer size=512>, opt={.pluginname=NULL, .sz=512})
@@ -810,7 +812,8 @@ buffer_putalign(s={.x=0x7ffdcb1fb1be, .p=0, .n=10, .fd=1, .op=0x604f27a17160}, b
 Now, `!s || !s->x || !buf` looks like one branch, but after compiling it's actually three. `||` stops checking as soon
 as one condition is true, so the compiler puts a separate jump after each condition, all three on line 74. This task
 was for the middle one, `!s->x`. Its thinking was confused by the wording, _"maybe it means the execution reached line 74 and then...
-what?"_. But the value was right there : `s->x = 0x7ffdcb1fb1be`. So the next probe passed `NULL` as the memory to
+what?"_, and it spent a while second guessing the report. But the value was right there : `s->x = 0x7ffdcb1fb1be`,
+and the report was right. The answer was to believe it. So the next probe passed `NULL` as the memory to
 `buffer_init`, which makes `s->x` `NULL` :
 
 ```c
