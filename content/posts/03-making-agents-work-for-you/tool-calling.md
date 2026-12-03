@@ -44,7 +44,7 @@ This is the whole series (tentative, not complete yet):
 - This post : We will give agent some tools and some tasks and we will watch it achieve and fail those tasks.
 - [Next post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference (current plan) (current plan)
   - ~~Next post~~ : ~~Improving tools and prompts, maybe adding more tools?~~ (was tentative plan)
-- Final post : Watching it complete complex tasks. I'm still planning on this one. I'm thinking of implementing a recent paper, and I already have it selected.
+- [Final post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Watching it complete complex tasks. I'm still planning on this one. I'm thinking of implementing a recent paper, and I already have it selected.
 
 # Agentic Tools
 

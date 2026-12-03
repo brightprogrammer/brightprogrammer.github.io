@@ -31,6 +31,29 @@ that don't have any fuzzing setup at all. A well written human (or centaur, huma
 agentic harness.
 {{< /notice >}}
 
+{{< notice type="info" >}}
+__How to read this post.__ It follows the harness through three versions of its design :
+
+- [Part 1 : The Plan](#part-1--the-plan) : what I designed before building anything.
+- [Part 2 : The First Build](#part-2--the-first-build) : what actually ran on rizin first, and what I learnt from it.
+- [Part 3 : The Final Harness](#part-3--the-final-harness) : where the harness ended up.
+
+Where something from Part 1 or Part 2 changed later, a note like this one tells you, and links to Part 3.
+{{< /notice >}}
+
+The biggest differences between the first build and the final harness, in one place :
+
+| | The first build | The final harness |
+|---|---|---|
+| Who picks the work | the harness hands out priming and deepening tasks | the agent picks, using the coverage tools |
+| What the agent aims at | one target branch | the frontier, which the fuzzers flip |
+| A probe | a C program with `main`, run once | `int probe(void)` reading its values from the input, fuzzed for hours |
+| `write_probe` | compile, run once, report | compile, fuzz for a short time, hand to the fuzzers |
+| Builds of rizin | one, with buzz-pass | three : fuzz, trace and coverage |
+| Context | cleared when full | trimmed, compacted, and cleared only as a last resort |
+| Tools | 7 | 15 |
+| Bug triage | valgrind and an agent | sanitizer replay and a triage script |
+
 {{< notice type="disclaimer" >}}
 I'm writing this post with good intent, and for educational purposes only. I do not intend to bring
 any individual, organization, or any other type of entity not included in the list any harm. If you
@@ -68,7 +91,9 @@ for me, and we both will be in experimentation mode.
 I'm so glad that I'm able to reach the end of series because in the past, it has been very hard for me to follow a post series
 to the end. Something kept me going and I hope I have this level of enthisiasm always about writing and teaching.
 
-# Agents Eat PEAS!
+# Part 1 : The Plan
+
+## Agents Eat PEAS!
 
 So, co-incidentally, I've just brushed up some theory for AI. At the time of writing this, there's also another post in the
 brewings. It'll be my _Lecture Notes on Artifical Intelligence_. I'm taking a class on Artificial Intelligence this fall semester,
@@ -90,7 +115,7 @@ This post will be mostly about writing an environment, and sensors. I will use t
 _oracles_ over sensors throughout this article and series. Performance metrics will be for us and not
 for the agent to view so we won't really consider that in the agent design.
 
-# Problem Definition
+## Problem Definition
 
 First get these facts :
 
@@ -114,7 +139,7 @@ as a good starting point. There's also the [fuzzingbook](https://www.fuzzingbook
 Talking about fuzzing is out-of-scope for this article, and maybe I can go in depth about it in a separate series of articles.
 {{< /notice >}}
 
-# Workflow
+## Workflow
 
 So, here's my idea
 
@@ -140,6 +165,10 @@ folder with files the probe reads. The harness will run the probe on its inputs,
 agent so we get more coverage.
 {{< /notice >}}
 
+{{< notice type="note" >}}
+__Later :__ There's no `inputs/` folder in the end. A probe defines `int probe(void)` and reads all its values from one input, and the fuzzers make the inputs. See [The Prompts, Word For Word](#the-prompts-word-for-word).
+{{< /notice >}}
+
 > I refer to this whole process of agentic fuzzing as __buzzing__. No reason! Just is shorter than _agentic fuzzing_.
   Here the agent itself plays the role of the fuzzer, by writing the inputs.
 
@@ -147,7 +176,7 @@ There have been research in this direction, papers trying to achieve more covera
 is called [ConcoLLMic](https://concollmic.github.io/static/SP26-ConcoLLMic.pdf) which is basically an agentic version
 of [concolic fuzzing](https://www.fuzzingbook.org/html/ConcolicFuzzer.html)
 
-# Buzzing Target
+## Buzzing Target
 
 I've decided to pick [RizinOrg's](https://github.com/rizinorg) [Rizin](https://github.com/rizinorg/rizin) for buzzing.
 It's a big and complex project with many moving parts. It's also present as `librz` and programs can link with it and
@@ -159,7 +188,7 @@ use some amazing rizin features.
 
 I'm picking it up because I already have some familiarity with this target.
 
-# Environment Setup
+## Environment Setup
 
 The very first thing we want to make sure is we run all the probes, and any command inside a sandboxed or containerized
 environment.
@@ -175,7 +204,7 @@ At that point I realized I need to take the containerization more seriously!
 I am not spending too much thought into whether I should sandbox this properly or not because that's not the scope of this
 article. That's for you to explore and figure out.
 
-## Sidecar
+### Sidecar
 
 The harness has to know how to work with a target : how to get it and how to build it.
 That is different for every target, so I keep it out of the harness. Each target gets a sidecar file that describes its
@@ -201,6 +230,10 @@ Every header installed into `$INSTALL_DIR/include` is considered public, and eve
 published function. Once probes come in, the target will be built twice, a coverage build and a trace build, and the
 sidecar will grow with it.
 
+{{< notice type="note" >}}
+__Later :__ The final harness builds the target three times : a fuzz build, a trace build and a coverage build. See [The Whole Thing](#the-whole-thing).
+{{< /notice >}}
+
 This is the sidecar for rizin :
 
 ```toml
@@ -219,7 +252,7 @@ cmd="meson setup $TARGET_DIR/build --prefix=$INSTALL_DIR && meson compile -C $TA
 `src/`, while the image is being built. I chain the steps with `&&` so that if any step fails, the whole thing stops
 right there, and the error I get back is from the step that actually broke instead of something three steps later.
 
-## First Run
+### First Run
 
 With the sidecar in place, the harness builds the rizin image, starts a container from it, and gives the agent a single
 tool : `list_files`, which lists files inside the source directory. I asked it to look at the top level of the source
@@ -233,7 +266,7 @@ session as plain text.
 
 {{< img src="/images/external/homelander-it-was-perfect.gif" alt="Homelander saying it was perfect" caption="It was perfect (source : [tenor](https://tenor.com/view/homelander-the-boys-perfect-it-was-perfect-gif-13138526129365655091))" >}}
 
-# Execution Feedback
+## Execution Feedback
 
 An agent can have many oracles, but if I had to pick one that matters the most, it's this one : the oracle that tells
 the agent what actually happened when its probe ran.
@@ -246,6 +279,10 @@ Every time the agent works on something, the harness picks a branch somewhere in
 reach. I'll call that the target branch (more on how the harness picks these later). So the question I want this oracle
 to answer is : _the probe called the published function, but the target branch never
 executed. Where exactly did execution go the wrong way, and why?_
+
+{{< notice type="note" >}}
+__Later :__ The final harness doesn't give the agent one target branch. It shows the agent the frontier, and the fuzzers do most of the flipping. The report below still exists, in `trace_input`. See [The Prompts, Word For Word](#the-prompts-word-for-word).
+{{< /notice >}}
 
 Say the target branch `d` sits inside `C`, and the path to it is `A -> B -> C -> d`, where `A` is the published function.
 I want the agent to see only the calls along that path, and not everything they call in turn :
@@ -269,7 +306,7 @@ sitting inside another branch that went the other way?
 
 ConcoLLMic instruments source code to log what parts of the code were reached. We can do the same thing, with a compiler pass.
 
-## The Pieces
+### The Pieces
 
 {{< notice type="tip" >}}
 If you haven't worked with compilers before : LLVM turns your C code into an _intermediate representation_ (IR) before
@@ -303,7 +340,7 @@ flowchart TB
 - __`buzz-analyze`__ : a python script that takes the index, the trace and the target, and turns them into plain english
   the agent can read.
 
-### The Index
+#### The Index
 
 One JSON file per source file, merged into one for the whole library (calls across files are resolved by name). Basically,
 it has all the information about the code that stays the same no matter what input the probe gives :
@@ -323,7 +360,7 @@ It works at `-O0` the same way sanitizers do.
 `-O0` because inlining and branch merging at higher optimization levels make the mapping from trace to source unreliable.
 {{< /notice >}}
 
-### The Trace
+#### The Trace
 
 The pass inserts calls into `libbuzzrt` at :
 
@@ -339,7 +376,7 @@ would crash the tracer along with the probe. So memory is read with `process_vm_
 syscall, so a bad pointer just makes it return an error, and the tracer prints `<unreadable>` and keeps going. The trace is flushed on every way a process can die, so
 even a crashing run leaves one behind.
 
-### The Report
+#### The Report
 
 `buzz-analyze` turns the index and the trace into plain english text using fixed templates. No llm is involved in generating
 feedback, so the feedback is always accurate. This is what I envision the final output to look like :
@@ -355,7 +392,7 @@ rz_bin_open_buf(bin=0x5020, buf=<RzBuffer size=512>, opt={.pluginname=NULL, .sz=
 This way the agent can see the values it passed into the API call, and how those values flowed all the way down to the
 condition that failed. With this, it can figure out whether it needs to change the probe or change the input.
 
-## Marking The Way
+### Marking The Way
 
 Here's the idea. Before even looking at a trace, we mark all the code that _could still_ lead to the target. Then we
 follow the trace, and the first time execution steps out of the marked code, we know that's where things went wrong.
@@ -410,7 +447,7 @@ can reach such a block through the CFG. A function is marked if its entry block 
 repeats until nothing changes. Indirect calls may go to any address-taken function of matching type, plus any target
 already seen in traces. That matters for rizin, where everything goes through plugin function pointers.
 
-## Following The Trace
+### Following The Trace
 
 The marks are used in three places :
 
@@ -436,7 +473,7 @@ The divergence is classified straight from the index : early return, loop exit (
 other way (with compared values), switch picking another case, indirect call going to the wrong function, or the
 process dying first.
 
-### Multiple Paths
+#### Multiple Paths
 
 Nothing here assumes a single path :
 
@@ -458,11 +495,13 @@ Attempt 2: A -> C        diverged in C at line 12 (e_shnum = 3, needs 0)
 
 Both failing at the same condition with the same value tells the agent the path doesn't matter, the input does.
 
-# Building It
+# Part 2 : The First Build
+
+## Building It
 
 Most of the design above held up when I actually built it, but not all of it. Here's what changed along the way.
 
-## What Changed From The Plan
+### What Changed From The Plan
 
 - The sidecar is now a _job_ file. A job names the _environment_ it runs in (here `buzzer`, the
   environment that knows about probes), a `prepare` command that runs once while the image is built, and a
@@ -508,7 +547,7 @@ clang -O0 -g probe.c -o probe -I$INSTALL_DIR/include \
 '''
 ```
 
-## The Report, For Real
+### The Report, For Real
 
 This is a real report, from a dry run. The task was to make `ht_pp_update_key` take the branch where the old key
 isn't in the table. Here's the function, so you can follow along. Rizin writes it once as a template, `Ht_(update_key)`
@@ -566,7 +605,11 @@ The table had one entry, the lookup found the key at slot 15, and that's why it 
 at the report, the fix is right there : pass a key that isn't in the table. This is pretty much exactly what I wanted the
 report to look like!
 
-# Driving The Agent
+## Driving The Agent
+
+{{< notice type="note" >}}
+__Later :__ In the final harness, there are no tasks. The agent picks its own work with the coverage tools. See [Where It Went From Here](#where-it-went-from-here).
+{{< /notice >}}
 
 The agent doesn't get to pick what it works on, the harness decides that for it. There are two kinds of tasks the
 harness hands out :
@@ -590,16 +633,23 @@ Everything that matters survives a restart : the probes, coverage, which functio
 When the target changes, every saved probe is run again to measure coverage on the new build. The agent's context,
 on the other hand, doesn't survive anything. Every task starts from a clean context, and if the context fills up in the
 middle of a task, I clear it and send the task again. Everything still gets saved in the transcript, so I can go back
-and see what happened, but the agent itself doesn't remember any of it. (That's how it was at this point at least. It
-changed quite a bit later, see the context management section further down.)
+and see what happened, but the agent itself doesn't remember any of it.
+
+{{< notice type="note" >}}
+__Later :__ The final harness trims and compacts the context, and clears it only as a last resort. See [... And A Whole Lotta Context Management](#-and-a-whole-lotta-context-management).
+{{< /notice >}}
 
 I also locked down the container this time : no network, no capabilities, a quarter of the machine's memory and CPU,
 and a limit on processes so a fork bomb in a probe takes down only itself. The agent runs as an unprivileged user, so
 no more creating users of its own like Qwen did last time!
 
-## Tools
+### Tools
 
-These are the tools the agent ended up with :
+{{< notice type="note" >}}
+__Later :__ The final harness has 15 tools. See [The Tools, At The End](#the-tools-at-the-end).
+{{< /notice >}}
+
+These are the tools the agent ended up with in the first build :
 
 - __`find_file`__ : files whose path matches a pattern, or a directory listing
 - __`search_text`__ : grep
@@ -610,7 +660,7 @@ These are the tools the agent ended up with :
 - __`view_source`__ : a function or macro by name, or a file from a line
 - __`write_probe`__ : compile a probe, run it once, report
 
-## Tool Output Is The Prompt
+### Tool Output Is The Prompt
 
 If there's one thing you take away from this post, let it be this one. Everything a tool sends back goes straight into
 the agent's context. A small model won't just skip over a confusing line the way you or I would, it'll take it
@@ -641,7 +691,7 @@ back to something it read in a tool's output.
   made the output up, quoted lines its probe never printed, and concluded _"then it *did* reach that line!"_. Probes now
   run with unbuffered output.
 
-## Handing It What It Needs
+### Handing It What It Needs
 
 Since every task starts from nothing, the prompt has to carry everything the agent needs. So I mined the transcript for how the
 agent actually used its tools.
@@ -662,7 +712,7 @@ A deepening task gets all of that too, plus the source of the function the branc
 harness remembers which probe first reached every branch, so the prompt can say : _this probe already gets to the branch,
 base yours on it and get further_.
 
-# Inference Troubles
+## Inference Troubles
 
 Honestly, this is where most of my time went, and none of it had anything to do with the agent itself.
 
@@ -695,7 +745,7 @@ _"Your last response reached its length limit while you were still
 thinking, before you called any tool"_. Before, it got told _"No probe has run for this task yet"_, which it read as
 "you already wrote one".
 
-# Watching It Work
+## Watching It Work
 
 Here are two tasks from the run, at the speed they actually happened. The first one reads the source and writes a
 probe :
@@ -713,7 +763,7 @@ Most priming tasks look like this. Over about a day of running :
 - 5,718 of 573,051 edges taken, that's 1% of all of rizin
 - speed stayed flat at 13 to 14 tokens a second, whether the context had 2,000 tokens or 16,000
 
-## Deepening
+### Deepening
 
 And then deepening started. This is the second deepening task the agent ever got, at the speed it happened. The target
 is the `return 0;` at the top of `buffer_putalign`, from
@@ -814,9 +864,32 @@ reasoning well about code that's right in front of it. So if you give it the cod
 agent for this harness is the one that can actually reason about the library's code and write a good probe that uses
 it. The harness can make up for a lot of things, but not for that.
 
-# ... And A Whole Lotta Context Management
+# Part 3 : The Final Harness
 
-Up until this point, my context management was basically : when the context fills up, throw all of it away and send
+## Where It Went From Here
+
+This was supposed to be the last post of the series, and it's the last one where I knew where I was going. The harness
+kept going after the post stopped though, and a few things changed that are worth mentioning :
+
+- Probes don't have a `main` anymore. A probe defines `int probe(void)` and reads its values from the input, through
+  the functions in `probe_input.h`. This means a fuzzer (`afl-fuzz`) can keep running the probe with new inputs long
+  after the agent wrote it. That's the `inputs/` idea from the start of this post, just done differently.
+- Crashes get replayed under sanitizers in a fresh throwaway container, and a script sorts them into _not a crash_,
+  _flaky_, _the probe's fault_ and _candidate_. Only the candidates need someone to read the code.
+- The context management, in the next section.
+- It's not just rizin anymore. The harness has jobs for a lot more targets now.
+- The harness doesn't hand out priming and deepening tasks anymore. The agent gets one message at the start, _"Write
+  many probes. Each probe that compiles gives the fuzzers new work for many hours. A short probe now gives more
+  coverage than a complete probe later."_, and then picks its own work using the coverage tools below. Every time it
+  stops, it's told _"Continue the work. Write a probe that increases the coverage."_
+
+As the warning at the top says, I won't be keeping this post up to date with any of that. But since the tools and the
+workflow changed so much, the rest of this part is about how the final harness works : its context management, the
+prompts, the tools, and how it all chains together.
+
+## ... And A Whole Lotta Context Management
+
+In the first build, my context management was basically : when the context fills up, throw all of it away and send
 the task again. That works, but it also means that every time the context filled up, the agent started from nothing,
 and every time it got stuck in a loop, the only way out was to wait for the context to fill up. Once I started caring
 about what's actually sitting in the context, things got a lot better. The agent started recovering from its thinking
@@ -856,7 +929,7 @@ before every turn :
         quiet = quiet / 2
 ```
 
-## Trimming
+### Trimming
 
 Most of the context is tool results, about three quarters of it. And most of those results the agent read once, a
 long time ago, and doesn't need anymore. So when the harness trims, every tool result older than the last 10 turns gets
@@ -905,7 +978,7 @@ trim :
         undo it, and wait for the compaction
 ```
 
-## Compaction
+### Compaction
 
 At 85%, the harness asks the agent to write notes for itself, because all the messages are about to go away. The notes
 have to be in four parts, and the agent has to fill every part or write "None" :
@@ -945,7 +1018,7 @@ compact :
         history = system prompt + facts from the harness + the notes
 ```
 
-## Doom Loops
+### Doom Loops
 
 There are two kinds of loops, and the harness handles them differently.
 
@@ -974,43 +1047,6 @@ The same call gives the same result again. Do a different thing.
 ```
 
 Once the repeats are gone from the context, the model doesn't have them to copy anymore.
-
-# Did We Find Any Bugs?
-
-Buzzing found lots of crashes. But buzzing is prone to false positives : a probe that misuses the API, by freeing
-memory rizin owns, reading internal structs wrong, or passing garbage, crashes rizin just as well, and rizin is allowed
-to crash on those. So, to find out how many of the crashes were true bugs, I had another agent decide for every crash
-and memory error whether it's the probe's fault or rizin's, and it had to argue it from rizin's source.
-
-After throwing out all the crashes that were the probe's fault, I was left with enough real bugs to write 32 patches for
-rizin : heap out-of-bounds reads and writes, undefined behaviour, divisions by zero, and a few endless loops. Every one
-reproduces on rizin's development branch, and almost every one comes with a regression test. I won't be listing them
-here until they're fixed upstream.
-
-{{< notice type="info" >}}
-Probes crash because they misuse the API a lot more often than because the library is broken, so a crash alone doesn't
-tell you much. You need a sanitizer report that says who freed what, and where, and then someone has to read the code.
-{{< /notice >}}
-
-# Where It Went From Here
-
-This was supposed to be the last post of the series, and it's the last one where I knew where I was going. The harness
-kept going after the post stopped though, and a few things changed that are worth mentioning :
-
-- Probes don't have a `main` anymore. A probe defines `int probe(void)` and reads its values from the input, through
-  the functions in `probe_input.h`. This means a fuzzer (`afl-fuzz`) can keep running the probe with new inputs long
-  after the agent wrote it. That's the `inputs/` idea from the start of this post, just done differently.
-- Crashes get replayed under sanitizers in a fresh throwaway container, and a script sorts them into _not a crash_,
-  _flaky_, _the probe's fault_ and _candidate_. Only the candidates need someone to read the code.
-- The context management in the section above.
-- It's not just rizin anymore. The harness has jobs for a lot more targets now.
-- The harness doesn't hand out priming and deepening tasks anymore. The agent gets one message at the start, _"Write
-  many probes. Each probe that compiles gives the fuzzers new work for many hours. A short probe now gives more
-  coverage than a complete probe later."_, and then picks its own work using the coverage tools below. Every time it
-  stops, it's told _"Continue the work. Write a probe that increases the coverage."_
-
-As the warning at the top says, I won't be keeping this post up to date with any of that. But since the tools and the
-workflow changed so much, here's a quick look at how they ended up.
 
 ## The Prompts, Word For Word
 
@@ -1529,6 +1565,23 @@ flowchart TB
     crashes -.->|"run by hand, outside harness.py"| triage["triage_crashes.py : replay under the sanitizers"]
     triage --> verdict["not a crash / flaky / the probe's fault / candidate"]
 ```
+
+## Did We Find Any Bugs?
+
+Buzzing found lots of crashes. But buzzing is prone to false positives : a probe that misuses the API, by freeing
+memory rizin owns, reading internal structs wrong, or passing garbage, crashes rizin just as well, and rizin is allowed
+to crash on those. So, to find out how many of the crashes were true bugs, I had another agent decide for every crash
+and memory error whether it's the probe's fault or rizin's, and it had to argue it from rizin's source.
+
+After throwing out all the crashes that were the probe's fault, I was left with enough real bugs to write 32 patches for
+rizin : heap out-of-bounds reads and writes, undefined behaviour, divisions by zero, and a few endless loops. Every one
+reproduces on rizin's development branch, and almost every one comes with a regression test. I won't be listing them
+here until they're fixed upstream.
+
+{{< notice type="info" >}}
+Probes crash because they misuse the API a lot more often than because the library is broken, so a crash alone doesn't
+tell you much. You need a sanitizer report that says who freed what, and where, and then someone has to read the code.
+{{< /notice >}}
 
 # Resources
 

@@ -27,7 +27,7 @@ Tentative split is like this :
 - [Fourth post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference (current plan)
   - ~~Fourth post~~ : ~~Experimentations on tool usage and prompts. Understanding the world
       the agent experiences~~. (initial plan)
-- Final post : Giving agent a full problem to solve
+- [Final post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Giving agent a full problem to solve
 
 I will be writing this series of posts as if I'm talking to a newbie because I myself
 started as a newbie.

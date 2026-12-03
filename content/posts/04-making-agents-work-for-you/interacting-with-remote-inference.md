@@ -29,7 +29,7 @@ This is the whole series (tentative, not complete yet):
 - [Third post](/posts/03-making-agents-work-for-you/tool-calling) : Get some tools in. Introducing problems and a goal to the agent and
     watching it use the tools to achieve the goal
 - This post : Interacting with a remote inference. The original tentative idea was different.
-- Next post : Writing tools for a specific task/workflow and watching agent work on it in the loop
+- [Next post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Writing tools for a specific task/workflow and watching agent work on it in the loop
 
 {{< notice type="info" >}}
 I kept the original plan in the previous posts as is (crossed out), so you can see how the trajectory changed.
@@ -1262,7 +1262,7 @@ the reasoning split, the tool parsing, a prompt cache that survives across reque
 the harness now depends on the choices the server makes. `mlx_lm.server` drops broken tool calls instead of
 telling us about them, and it doesn't let us touch `add_generation_prompt` at all.
 
-Next post, we finally give the agent some real tools for a real task and watch it work in the loop.
+[Next post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent), we finally give the agent some real tools for a real task and watch it work in the loop.
 
 See you there! Bye!!
 
