@@ -17,17 +17,18 @@ This will be a series of posts because I want this to be as practical as possibl
 an attempt to capture this all in a single post would be something that I'm only ever going to do when
 I'm not in my right mind.
 
-Tentative split is like this :
+This is the whole series (now complete) :
 
 - This post : Talk about how I started and my perception before and after the work.
   Also give some introductory ideas and jargons.
 - [Next post](/posts/02-making-agents-work-for-you/baby-harness) : Get things running. Write a very basic hello world style harness.
 - [Third post](/posts/03-making-agents-work-for-you/tool-calling) : Get some tools in. Introducing problems and a goal to the agent and
     watching it use the tools to achieve the goal
-- [Fourth post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference (current plan)
+- [Fourth post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference
   - ~~Fourth post~~ : ~~Experimentations on tool usage and prompts. Understanding the world
       the agent experiences~~. (initial plan)
-- [Final post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Giving agent a full problem to solve
+- [Fifth post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Giving agent a full problem to solve
+- [Final post](/posts/06-making-agents-work-for-you/concluding) : Looking back at the whole thing
 
 I will be writing this series of posts as if I'm talking to a newbie because I myself
 started as a newbie.

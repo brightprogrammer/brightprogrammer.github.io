@@ -22,7 +22,7 @@ improving the tools and prompts. Well... plans changed. This post takes a small 
   through the journey. I'll tell you what challenges I faced and what things I tried in an attempt to solve
   those challenges.
 
-This is the whole series (tentative, not complete yet):
+This is the whole series (now complete) :
 
 - [First post](/posts/01-making-agents-work-for-you/baby-steps) : Introduction to basic concepts that will be required for this series
 - [Second post](/posts/02-making-agents-work-for-you/baby-harness) : Writing a basic harness and watching the agent work, studying the behavior
@@ -30,6 +30,7 @@ This is the whole series (tentative, not complete yet):
     watching it use the tools to achieve the goal
 - This post : Interacting with a remote inference. The original tentative idea was different.
 - [Next post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Writing tools for a specific task/workflow and watching agent work on it in the loop
+- [Final post](/posts/06-making-agents-work-for-you/concluding) : Looking back at the whole thing
 
 {{< notice type="info" >}}
 I kept the original plan in the previous posts as is (crossed out), so you can see how the trajectory changed.

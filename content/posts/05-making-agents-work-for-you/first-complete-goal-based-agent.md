@@ -82,8 +82,9 @@ In the series, we've covered
     watching it use the tools to achieve the goal
 - [Last post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Interacting with a remote inference. The original tentative idea was different.
 - This post : Writing tools for a specific task/workflow and watching agent work on it in the loop
+- [Final post](/posts/06-making-agents-work-for-you/concluding) : Looking back at the whole thing
 
-This is supposed to be the very last post of this series, but I doubt the thrill will be over here. I'm expecting
+This is the last hands-on post of this series, but I doubt the thrill will be over here. I'm expecting
 by the end of this post, I will have given you almost everything I learnt about writing harnesses and agentic workflows
 without any third party dependency... After this, if the post series continues, it will be mostly uncharted territory
 for me, and we both will be in experimentation mode.

@@ -19,16 +19,17 @@ Alright! We continue the series by driven with my excitement to write about the 
   through the journey. I'll tell you what challenges I faced and what things I tried in an attempt to solve
   those challenges.
 
-This is the whole series (tentative, not complete yet):
+This is the whole series (now complete) :
 
 - [Last post](/posts/01-making-agents-work-for-you/baby-steps) : Introduction to basic concepts that will be required for this series
 - This post : Writing a basic harness and watching the agent work, studying the behavior
 - [Next post](/posts/03-making-agents-work-for-you/tool-calling) : Get some tools in. Introducing problems and a goal to the agent and
     watching it use the tools to achieve the goal
-- [Fourth post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference (current plan)
+- [Fourth post](/posts/04-making-agents-work-for-you/interacting-with-remote-inference) : Working with a remote inference
     - ~~Fourth post~~ : ~~Experimentations on tool usage and prompts. Understanding the world
         the agent experiences~~. (was tentative plan)
-- [Final post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Giving agent a full problem to solve
+- [Fifth post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent) : Giving agent a full problem to solve
+- [Final post](/posts/06-making-agents-work-for-you/concluding) : Looking back at the whole thing
 
 # Required Infrastructure
 

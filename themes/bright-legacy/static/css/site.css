@@ -57,6 +57,30 @@
   src: url("/fonts/UbuntuMono-BI.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "Bright Legacy Devanagari";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-devanagari-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bright Legacy Devanagari";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/noto-serif-devanagari-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bright Legacy Devanagari";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-serif-devanagari-700.woff2") format("woff2");
+}
+
 :root {
   --text: #111111;
   --text-rgb: 17 17 17;
@@ -72,8 +96,8 @@
   --page-rgb: 189 189 189;
   --accent-rgb: 0 51 153;
   --bg-rgb: 255 255 255;
-  --font-ui: "Bright Legacy Serif", Georgia, "Times New Roman", Times, serif;
-  --font-copy: "Bright Legacy Serif", Georgia, "Times New Roman", Times, serif;
+  --font-ui: "Bright Legacy Serif", "Bright Legacy Devanagari", Georgia, "Times New Roman", Times, "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif;
+  --font-copy: "Bright Legacy Serif", "Bright Legacy Devanagari", Georgia, "Times New Roman", Times, "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif;
   --font-mono: "Bright Legacy Mono", "Ubuntu Mono", "Courier New", Courier, monospace;
 }
 
@@ -197,11 +221,12 @@ td {
   border: 1px solid var(--border);
   background: var(--panel);
   padding: 0.55rem 0.8rem;
+  text-align: center;
 }
 
 .site-title {
   margin: 0;
-  font: bold 1.7rem/1.15 var(--font-copy);
+  font: bold 2.38rem/1.15 var(--font-copy);
 }
 
 .site-title a,
