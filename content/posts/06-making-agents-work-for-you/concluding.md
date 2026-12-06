@@ -11,7 +11,6 @@ tags:
     "workflow",
   ]
 categories: ["agent", "harness",]
-draft: true
 ---
 
 Been a long journey to finish this whole series. It was a huge undertaking for me because I rarely
