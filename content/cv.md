@@ -22,7 +22,6 @@ experience:
     points:
       - "Advised by [Ruoyu (Fish) Wang](https://ruoyuwang.me/) at [SEFCOM](https://sefcom.asu.edu), the Laboratory of Security Engineering for Future Computing."
       - "Research in systems and software security."
-      - "Working towards kernel file system drivers more secure and resilient."
   - org: "RevEng.AI, Binary AI LTD"
     role: "Software Consultant"
     period: "2024.06 – 2025.07"
