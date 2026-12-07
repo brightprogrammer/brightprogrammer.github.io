@@ -894,3 +894,15 @@ body.modal-open {
     max-height: 88vh;
   }
 }
+
+*,
+*::before,
+*::after {
+  font-variant-numeric: lining-nums !important;
+}
+
+table *,
+time,
+.sidebar-facts * {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
