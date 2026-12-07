@@ -18,11 +18,18 @@
     <a href="https://github.com/brightprogrammer">
       <img class="badge-pixel" src="{{ "images/badges/hackerpowered.gif" | relURL }}" alt="Hacker Powered 88x31 button" width="88" height="31" />
     </a>
+    <a href="https://www.gog.com/">
+      <img class="badge-pixel" src="{{ "images/badges/gog-drm-free.png" | relURL }}" alt="GOG.com DRM-free 88x31 button" width="88" height="31" />
+    </a>
     <a href="{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ else }}{{ "/index.xml" | relURL }}{{ end }}">
       <img class="badge-pixel" src="{{ "images/badges/rss-button.gif" | relURL }}" alt="RSS feed 88x31 button" width="88" height="31" />
     </a>
     <img class="badge-pixel" src="{{ "images/badges/nocookie.gif" | relURL }}" alt="No Cookies 88x31 button" width="88" height="31" />
     <img class="badge-pixel" src="{{ "images/badges/internetprivacy.gif" | relURL }}" alt="Internet Privacy 88x31 button" width="88" height="31" />
+    <img class="badge-pixel" src="{{ "images/badges/no-tracking.png" | relURL }}" alt="No tracking, no ads 88x31 button" width="88" height="31" />
+    <a href="https://www.anybrowser.org/campaign/">
+      <img class="badge-pixel" src="{{ "images/badges/any-browser.gif" | relURL }}" alt="Best viewed with any browser 88x31 button" width="88" height="31" />
+    </a>
   </div>
   {{ with .Site.Params.footnote }}
     <div class="footer-note">{{ . | safeHTML }}</div>
