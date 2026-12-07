@@ -246,6 +246,10 @@ td {
   background: var(--panel);
 }
 
+.site-nav a {
+  white-space: nowrap;
+}
+
 .nav-sep {
   color: #666666;
   margin: 0 0.4rem;
@@ -263,6 +267,15 @@ td {
 
 .home-posts-panel {
   flex: 1 1 auto;
+}
+
+.home-posts-panel > h2 {
+  margin-top: 0;
+}
+
+.home-posts-panel .post-list {
+  padding-left: 0;
+  list-style: none;
 }
 
 .sidebar {
@@ -326,7 +339,25 @@ td {
 }
 
 .paper-list {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
+}
+
+.paper-list > li[hidden] {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .sidebar-right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-right .sidebar-papers-box {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    overflow: hidden;
+    contain: size;
+  }
 }
 
 .sidebar-more {
@@ -895,14 +926,6 @@ body.modal-open {
   }
 }
 
-*,
-*::before,
-*::after {
-  font-variant-numeric: lining-nums !important;
-}
-
-table *,
-time,
-.sidebar-facts * {
+table * {
   font-variant-numeric: lining-nums tabular-nums !important;
 }

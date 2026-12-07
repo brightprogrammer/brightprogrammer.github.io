@@ -13,6 +13,27 @@
 {{- with .Site.Params.author }}
   <meta name="author" content="{{ . }}" />
 {{- end }}
+
+{{- $ogTitle := cond .IsHome $title $pageTitle -}}
+{{- $ogImage := "images/android-chrome-512x512.png" | absURL -}}
+{{- with .Params.image }}{{ $ogImage = . | absURL }}{{ end }}
+<meta property="og:site_name" content="{{ $title }}" />
+<meta property="og:title" content="{{ $ogTitle }}" />
+{{- if $description }}
+<meta property="og:description" content="{{ $description | plainify }}" />
+{{- end }}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ $ogImage }}" />
+{{- if not .Params.image }}
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="{{ $title }} logo" />
+{{- end }}
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ $ogTitle }}" />
+<meta name="twitter:image" content="{{ $ogImage }}" />
 {{- with .Site.Params.keywords }}
   <meta name="keywords" content="{{ delimit . ", " }}" />
 {{- end }}

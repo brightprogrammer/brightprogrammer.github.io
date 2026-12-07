@@ -1,10 +1,19 @@
 {{ define "main" }}
   <section class="panel home-intro-panel">
-    {{ with .Content }}
-      <div class="content-body home-copy">
-        {{ . }}
-      </div>
+    {{ $allPages := .Site.RegularPages }}
+    {{ $allPosts := where $allPages "Section" "posts" }}
+    {{ $totalWords := 0 }}
+    {{ $totalRead := 0 }}
+    {{ range $allPages }}
+      {{ $totalWords = add $totalWords .WordCount }}
+      {{ $totalRead = add $totalRead .ReadingTime }}
     {{ end }}
+    {{ $firstPost := index $allPosts.ByDate 0 }}
+    {{ $latestPost := index $allPosts.ByDate.Reverse 0 }}
+    <div class="content-body home-copy">
+      {{ .Content }}
+      <p class="home-stats">Up until now, I have written {{ len $allPosts }} posts since {{ $firstPost.Date.Format "2006" }}, and the site has {{ len $allPages }} pages with {{ lang.FormatNumberCustom 0 $totalWords }} words in total. That's about {{ $totalRead }} minutes of reading. The latest post is <a href="{{ $latestPost.RelPermalink }}">{{ $latestPost.Title }}</a>, from {{ $latestPost.Date.Format (.Site.Params.dateFormat | default "2 January 2006") }}.</p>
+    </div>
   </section>
 
   {{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}

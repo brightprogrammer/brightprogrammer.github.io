@@ -1,43 +1,4 @@
 <aside class="sidebar sidebar-right" aria-label="Page sidebar">
-  {{ $allPages := .Site.RegularPages }}
-  {{ $posts := where $allPages "Section" "posts" }}
-  {{ $totalWords := 0 }}
-  {{ $totalRead := 0 }}
-  {{ range $allPages }}
-    {{ $totalWords = add $totalWords .WordCount }}
-    {{ $totalRead = add $totalRead .ReadingTime }}
-  {{ end }}
-  {{ $firstPost := index $posts.ByDate 0 }}
-  {{ $latestPost := index $posts.ByDate.Reverse 0 }}
-  <section class="sidebar-box">
-    <h2>Site Info</h2>
-    <dl class="sidebar-facts">
-      <dt>Posts</dt>
-      <dd>{{ len $posts }}</dd>
-      <dt>Pages</dt>
-      <dd>{{ len $allPages }}</dd>
-      <dt>Reading</dt>
-      <dd>{{ $totalWords }} words</dd>
-      <dt>Read Time</dt>
-      <dd>{{ $totalRead }} min</dd>
-      <dt>Since</dt>
-      <dd>{{ $firstPost.Date.Format "2006" }}</dd>
-      <dt>Latest</dt>
-      <dd>{{ $latestPost.Date.Format ($.Site.Params.dateFormat | default "2 January 2006") }}</dd>
-    </dl>
-  </section>
-
-  {{ $papers := .Site.Data.recent_papers.papers }}
-  <section class="sidebar-box sidebar-papers-box">
-    <h2>Recently Read Papers</h2>
-    <ul class="sidebar-list paper-list">
-      {{ range first 3 $papers }}
-        <li><a href="{{ .url }}">{{ .title }}</a></li>
-      {{ end }}
-    </ul>
-    <p class="sidebar-more"><a href="{{ "/lists/#recently-read-papers" | relURL }}">Show more</a></p>
-  </section>
-
   {{ with .Params.tags }}
     <section class="sidebar-box">
       <h2>Tags</h2>
@@ -48,4 +9,35 @@
       </p>
     </section>
   {{ end }}
+
+  {{ $papers := .Site.Data.recent_papers.papers }}
+  <section class="sidebar-box sidebar-papers-box">
+    <h2>Recently Read Papers</h2>
+    <ul class="sidebar-list paper-list">
+      {{ range $papers }}
+        <li><a href="{{ .url }}">{{ .title }}</a></li>
+      {{ end }}
+    </ul>
+    <p class="sidebar-more"><a href="{{ "/lists/#recently-read-papers" | relURL }}">Show more</a></p>
+  </section>
+  <script>
+  (function () {
+    var box = document.querySelector(".sidebar-papers-box");
+    if (!box) return;
+    var items = Array.prototype.slice.call(box.querySelectorAll(".paper-list > li"));
+    function fit() {
+      items.forEach(function (li) { li.hidden = false; });
+      if (getComputedStyle(box).contain.indexOf("size") < 0) {
+        items.forEach(function (li, i) { li.hidden = i >= 5; });
+        return;
+      }
+      for (var i = items.length - 1; i > 0 && box.scrollHeight > box.clientHeight; i--) items[i].hidden = true;
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+  </script>
+
 </aside>
