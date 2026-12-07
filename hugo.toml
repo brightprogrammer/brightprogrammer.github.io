@@ -29,3 +29,6 @@ rootFontSize = "150%"
 math = true
 enableDuckDuckGoSearchBox = false 
 numberedSubtitles = true
+
+[frontmatter]
+lastmod = ["lastmod", "date", "publishDate"]

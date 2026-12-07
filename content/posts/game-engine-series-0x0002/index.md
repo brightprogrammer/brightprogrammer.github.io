@@ -1,5 +1,7 @@
 ---
 title: Game Engine Series [0x0002] - Introduction To Vulkan API
+series: "Game Engine Series"
+seriesPart: 2
 description: Introduction To Vulkan
 date: 2021-09-11T14:12:31.326Z
 draft: false

@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{- $posts := .RegularPages.ByDate.Reverse }}
+  <section class="panel posts-archive">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}<div class="content-body">{{ . }}</div>{{ end }}
+    <p class="posts-archive__count">{{ len $posts }} posts, newest first.</p>
+    {{- range $posts.GroupByDate "2006" }}
+    <h2 class="posts-archive__year" id="year-{{ .Key }}">{{ .Key }}</h2>
+    <ul class="posts-archive__list">
+      {{- range .Pages }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>
+        <span class="posts-archive__entry">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- with .Description }}<span class="posts-archive__desc">{{ . }}</span>{{ end }}
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </section>
+{{ end }}

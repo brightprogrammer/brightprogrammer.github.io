@@ -1,5 +1,8 @@
 <p class="post-meta-line">
   <span>{{ .Date.Format (.Site.Params.dateFormat | default "2 January 2006") }}</span>
+  {{- if not (.Lastmod.Before (.Date.AddDate 0 0 1)) }}
+    <span> | Updated {{ .Lastmod.Format (.Site.Params.dateFormat | default "2 January 2006") }}</span>
+  {{- end }}
   {{ if .Site.Params.showReadingTime }}
     <span> | {{ .ReadingTime }} min read</span>
   {{ end }}

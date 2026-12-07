@@ -3,7 +3,8 @@ title: "One Instruction Set Computer Challenge from TetCTF - NOR VM (Elvis's Mag
 date: 2023-02-10T07:07:01.604Z
 draft: false
 tags:
-  - c-cpp
+  - c
+  - c++
   - crackme
   - oisc
   - reverse-engineering

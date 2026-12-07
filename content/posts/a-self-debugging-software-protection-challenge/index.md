@@ -5,13 +5,13 @@ date: 2023-01-28T05:48:16.873Z
 draft: false
 tags:
   - anti-debug
-  - c-cpp
+  - c
+  - c++
   - crackme
   - reverse-engineering
   - vm
   - windows
   - writeup
-  - crackmes-one
 categories:
   - reverse-engineering
   - crackme

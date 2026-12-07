@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Lambda Calculus - Free & Bound Variables"
+series: "Lambda Calculus"
+seriesPart: 3
 date: "2025-02-06"
 description: "Notes on Lambda Calculus"
 tags:

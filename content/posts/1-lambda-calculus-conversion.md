@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Lambda Calculus - Grammar & Terms"
+series: "Lambda Calculus"
+seriesPart: 1
 date: "2025-02-04"
 description: "Notes On Lambda Calculus"
 tags: [

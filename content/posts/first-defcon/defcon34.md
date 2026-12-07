@@ -3,7 +3,7 @@
 author: "Siddharth Mishra"
 title: "First Security Conference, First Defcon, Defcon 34"
 date: "2026-10-07"
-description: "Remembering my first security security conference"
+description: "Remembering my first security conference"
 tags:
   [
     "security-conference",

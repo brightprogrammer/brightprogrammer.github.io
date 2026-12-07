@@ -15,6 +15,10 @@
 {{- else if gt (len (findRE "language-mermaid|class=\\\"mermaid\\\"" $content)) 0 -}}
   {{- $needsMermaid = true -}}
 {{- end -}}
+{{- if in $content "class=\"highlight\"" }}
+  <script src="{{ "js/code.js" | relURL }}" defer></script>
+{{- end }}
+
 {{- if $needsMermaid }}
   <script src="{{ "vendor/mermaid/mermaid.min.js" | relURL }}" defer></script>
   <script src="{{ "js/mermaid.js" | relURL }}" defer></script>

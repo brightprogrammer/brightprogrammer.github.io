@@ -4,7 +4,8 @@
 {{- $labels := dict "unplayed" "not played" "playing" "playing" "played" "played" "completed" "completed" "time-pass" "time pass" -}}
 {{- $order := slice "playing" "time-pass" "completed" "played" "unplayed" -}}
 <style>
-.games-summary { margin: 0.5rem 0 1rem; }
+.games-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr)); gap: 0.3rem 1rem; margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
+.games-summary li { margin: 0; white-space: nowrap; }
 .games-controls { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0.45rem 0.55rem; border: 1px solid var(--border); background: var(--chrome); }
 .games-controls label { white-space: nowrap; }
 .games-controls select { font: inherit; margin-left: 0.3rem; }
@@ -35,7 +36,7 @@
 .game-status.st-played { background: rgb(var(--accent-rgb) / 0.18); }
 .game-status.st-unplayed { border-color: rgb(var(--border-rgb) / 0.6); color: rgb(var(--text-rgb) / 0.6); }
 </style>
-<p class="games-summary"><strong>{{ len $all }}</strong> games.{{ range $order }}{{ $n := len (where $all "status" .) }}{{ if $n }} {{ index $labels . | humanize }}: <strong>{{ $n }}</strong>.{{ end }}{{ end }}</p>
+<ul class="games-summary"><li><strong>{{ len $all }}</strong> games</li>{{ range $order }}{{ $n := len (where $all "status" .) }}{{ if $n }}<li>{{ index $labels . | humanize }}: <strong>{{ $n }}</strong></li>{{ end }}{{ end }}</ul>
 {{- if not $all }}
 <p><em>No games listed yet.</em></p>
 {{- else }}

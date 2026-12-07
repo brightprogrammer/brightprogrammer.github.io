@@ -9,6 +9,19 @@
 # links  : any number of { name = "...", url = "..." } entries, shown in this order
 
 [[findings]]
+software = "Rizin"
+kind = "security"
+title = "Out-of-bounds reads and writes from unchecked inputs in various functions"
+cwe = [125, 787]
+status = "merged"
+credit = "Reporter"
+date = "2026-12-07"
+note = "GitHub security advisory GHSA-r9jp-rf5f-pj8m, rated High (CVSS 3.1: 7.8). It covers 11 fixes across the z80 assembler expressions, JSON printing, binary parsers, magic loading, UTF-8 and ANSI handling, base64 decoding and the debugger session code. Affects rizin 0.9.1 and earlier; fixed in dev."
+links = [
+  { name = "advisory GHSA-r9jp-rf5f-pj8m", url = "https://github.com/rizinorg/rizin/security/advisories/GHSA-r9jp-rf5f-pj8m" },
+]
+
+[[findings]]
 software = "Linux kernel · btrfs"
 kind = "bug"
 title = "A bad sector size in the superblock reaches an assertion at mount"

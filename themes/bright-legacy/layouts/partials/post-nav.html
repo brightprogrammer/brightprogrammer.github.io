@@ -1,0 +1,40 @@
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- $label := "" -}}
+{{- with .Params.series -}}
+  {{- $series := sort (where (where site.RegularPages "Section" "posts") "Params.series" .) "Params.seriesPart" -}}
+  {{- range $i, $p := $series -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+      {{- if gt $i 0 }}{{ $prev = index $series (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $series) }}{{ $next = index $series (add $i 1) }}{{ end -}}
+      {{- $label = printf "Part %d of %d in %s" (add $i 1) (len $series) $.Params.series -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $posts := (where site.RegularPages "Section" "posts").ByDate -}}
+  {{- range $i, $p := $posts -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+      {{- if gt $i 0 }}{{ $prev = index $posts (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $posts) }}{{ $next = index $posts (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $prev $next }}
+<nav class="post-nav" aria-label="More posts">
+  {{- with $label }}<p class="post-nav__series">{{ . }}</p>{{ end }}
+  <div class="post-nav__links">
+    {{- with $prev }}
+    <a class="post-nav__link post-nav__prev" href="{{ .RelPermalink }}">
+      <span class="post-nav__dir">← {{ if $label }}Previous part{{ else }}Older post{{ end }}</span>
+      <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- else }}<span class="post-nav__link post-nav__empty"></span>{{ end }}
+    {{- with $next }}
+    <a class="post-nav__link post-nav__next" href="{{ .RelPermalink }}">
+      <span class="post-nav__dir">{{ if $label }}Next part{{ else }}Newer post{{ end }} →</span>
+      <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+</nav>
+{{- end }}

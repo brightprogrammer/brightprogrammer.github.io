@@ -7,7 +7,6 @@ tags:
   [
     "build-system",
     "cmake",
-    "build",
     "make",
     "ninja",
     "c"

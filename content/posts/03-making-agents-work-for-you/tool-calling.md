@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : Tool Calling"
+series: "Making Agents Work For You"
+seriesPart: 3
 date: "2026-10-12"
 description: "Introductory Series In Making Agentic Workflows"
 tags:

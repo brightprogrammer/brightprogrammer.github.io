@@ -10,7 +10,6 @@ tags:
     "plugin",
     "build-system",
     "tooling",
-    "build-tool",
     "windows",
     "linux",
     "mac",

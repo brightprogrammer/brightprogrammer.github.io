@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : Getting Familiar"
+series: "Making Agents Work For You"
+seriesPart: 1
 date: "2026-10-07"
 description: "Introductory Series In Making Agentic Workflows"
 tags:

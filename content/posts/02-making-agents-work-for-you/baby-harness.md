@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : Your First Harness"
+series: "Making Agents Work For You"
+seriesPart: 2
 date: "2026-10-08"
 description: "Introductory Series In Making Agentic Workflows"
 tags:

@@ -29,3 +29,11 @@ name = "Access of Resource Using Incompatible Type ('Type Confusion')"
 [130]
 short = "Length Parameter Inconsistency"
 name = "Improper Handling of Length Parameter Inconsistency"
+
+[125]
+short = "Out-of-bounds Read"
+name = "Out-of-bounds Read"
+
+[787]
+short = "Out-of-bounds Write"
+name = "Out-of-bounds Write"

@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Lambda Calculus - Equivalences & Reductions"
+series: "Lambda Calculus"
+seriesPart: 2
 date: "2025-02-06"
 description: "Notes on Lambda Calculus"
 tags:

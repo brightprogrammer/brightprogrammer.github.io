@@ -1,5 +1,7 @@
 ---
 title: Game Engine Series [0x0001] - Project Setup
+series: "Game Engine Series"
+seriesPart: 1
 description: Project Setup
 date: 2021-09-10T13:10:16.921Z
 draft: false

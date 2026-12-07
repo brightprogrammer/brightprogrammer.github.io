@@ -24,5 +24,6 @@
     <div class="content-body{{ if and .Site.Params.numberedSubtitles (ne .Params.numberedSubtitles false) }} numbered-subtitles{{ end }}">
       {{ .Content }}
     </div>
+    {{ if eq .Section "posts" }}{{ partial "post-nav.html" . }}{{ end }}
   </article>
 {{ end }}

@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : Remote Inference"
+series: "Making Agents Work For You"
+seriesPart: 4
 date: "2026-10-14"
 description: "Introductory Series In Making Agentic Workflows"
 tags:

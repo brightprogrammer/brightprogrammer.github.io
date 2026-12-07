@@ -1,6 +1,8 @@
 ---
 author: "Siddharth Mishra"
 title: "Lambda Calculus - Fixed Point Theorem"
+series: "Lambda Calculus"
+seriesPart: 5
 date: "2025-02-06"
 description: "Notes on Lambda Calculus"
 tags:

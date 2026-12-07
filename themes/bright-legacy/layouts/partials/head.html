@@ -52,13 +52,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "images/favicon-16x16.png" | relURL }}" />
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | relURL }}" />
 <link rel="preload" href="{{ "fonts/cormorant-garamond-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{{ "fonts/noto-serif-devanagari-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
 
-{{- with readFile "themes/bright-legacy/static/css/site.css" }}
-  <style>{{ . | safeCSS }}</style>
-{{- end }}
-{{- with readFile "themes/bright-legacy/static/css/syntax.css" }}
-  <style>{{ . | safeCSS }}</style>
-{{- end }}
+{{- $css := slice (resources.Get "css/site.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
 
 {{- with .OutputFormats.Get "RSS" }}
   <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}" />

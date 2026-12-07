@@ -1,7 +1,10 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : First Goal Based Agent"
+series: "Making Agents Work For You"
+seriesPart: 5
 date: "2026-12-02"
+lastmod: "2026-12-07"
 description: "Introductory Series In Making Agentic Workflows"
 tags:
   [
@@ -1586,6 +1589,17 @@ here until they're fixed upstream.
 Probes crash because they misuse the API a lot more often than because the library is broken, so a crash alone doesn't
 tell you much. You need a sanitizer report that says who freed what, and where, and then someone has to read the code.
 {{< /notice >}}
+
+## UPDATE [7 December 2026] : Found Bugs
+
+Some of those bugs are now fixed upstream! Rizin published a GitHub security advisory for them,
+[GHSA-r9jp-rf5f-pj8m](https://github.com/rizinorg/rizin/security/advisories/GHSA-r9jp-rf5f-pj8m), and GitHub rates it
+High, 7.8/10. It covers 11 fixes for out-of-bounds reads and writes, in places like the z80 assembler expressions, JSON
+printing, the c166 binary parser, magic file loading, UTF-8 and ANSI handling, base64 decoding and the debugger session
+code. Every rizin release up to and including 0.9.1 is affected, and the fixes are in the development branch.
+
+The rest of the patches I'll list once they land upstream too. You can also find this on my [Hall of Fame](/hall-of-fame/)
+page.
 
 # Resources
 

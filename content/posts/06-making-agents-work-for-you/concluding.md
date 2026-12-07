@@ -1,7 +1,10 @@
 ---
 author: "Siddharth Mishra"
 title: "Making Agents Work For You : In Conclusion"
+series: "Making Agents Work For You"
+seriesPart: 6
 date: "2026-12-06"
+lastmod: "2026-12-07"
 description: "Introductory Series In Making Agentic Workflows"
 tags:
   [
@@ -180,6 +183,14 @@ management, writing good tools, goal management, etc...
 - Was it painful? Only because I lost track of my health! I should've decided consistency instead of overdoing in a short period of time.
 - Was it worth it? Every single time!
 - Will I do it again? No! I'll prefer discipline over anything like that phase. I dropped contact with friends I used to go out with just to spend more time on my harness. It's not healthy at all! Sitting in the evening, thinking I should go out for a walk, and wathing the sun set further and further, and then you just don't want to go out anymore because it's not daylight anymore is just not something I  wanna go through again!
+
+# UPDATE [7 December 2026] : Found Bugs
+
+The bugs my harness found in [Rizin](https://github.com/rizinorg/rizin) are finally public! Rizin published a GitHub
+security advisory, [GHSA-r9jp-rf5f-pj8m](https://github.com/rizinorg/rizin/security/advisories/GHSA-r9jp-rf5f-pj8m),
+covering 11 out-of-bounds read and write fixes, and GitHub rates it High, 7.8/10. All of it came out of the
+workflow from this series : agent writes probes, fuzzers buzz them, and then the crashes get triaged. I've written a bit
+more about it in the [fifth post](/posts/05-making-agents-work-for-you/first-complete-goal-based-agent/#update-7-december-2026--found-bugs).
 
 # AI Disclosure
 
