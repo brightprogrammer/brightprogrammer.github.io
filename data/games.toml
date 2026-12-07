@@ -1,0 +1,754 @@
+# One [[games]] entry per game.
+#
+# title    : the game's name
+# platform : optional; "GOG" shows a GOG tag, "Console" shows a gamepad tag,
+#            "Disc" shows a disc tag
+# status   : "unplayed" | "playing" | "played" | "completed"
+# cover    : optional; a file in static/images/games/ (for example "/images/games/name.jpg")
+#            or an image URL. Without it the card shows the title only.
+# link     : optional; a store or info page
+# sort     : optional; the name used for ordering, when the title sorts badly
+
+# [[games]]
+# title = "Name of the game"
+# platform = "GOG"
+# status = "played"
+# cover = "/images/games/name.jpg"
+# link = "https://www.gog.com/..."
+
+
+
+
+[[games]]
+title = "The Walking Dead: Season One"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-walking-dead-season-one.jpg"
+
+[[games]]
+title = "The Walking Dead: Season Two"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-walking-dead-season-two.jpg"
+
+[[games]]
+title = "The Walking Dead: A New Frontier"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-walking-dead-a-new-frontier.jpg"
+
+[[games]]
+title = "The Walking Dead: The Final Season"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-walking-dead-the-final-season.jpg"
+
+[[games]]
+title = "The Walking Dead: Michonne"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-walking-dead-michonne.jpg"
+
+[[games]]
+title = "Project Warlock"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/project-warlock.jpg"
+
+[[games]]
+title = "Lara Croft and the Temple of Osiris"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/lara-croft-and-the-temple-of-osiris.jpg"
+
+[[games]]
+title = "Lara Croft and the Guardian of Light"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/lara-croft-and-the-guardian-of-light.jpg"
+
+[[games]]
+title = "Rise of the Tomb Raider: 20 Year Celebration"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/rise-of-the-tomb-raider-20-year-celebration.jpg"
+
+[[games]]
+title = "Shadow of the Tomb Raider: Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/shadow-of-the-tomb-raider-definitive-edition.jpg"
+
+[[games]]
+title = "Tomb Raider GOTY"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-goty.jpg"
+
+[[games]]
+title = "Tomb Raider: Anniversary"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-anniversary.jpg"
+
+[[games]]
+title = "Tomb Raider: Legend"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-legend.jpg"
+
+[[games]]
+title = "Tomb Raider: Underworld"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-underworld.jpg"
+
+[[games]]
+title = "Overclocked: A History of Violence"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/overclocked-a-history-of-violence.jpg"
+
+[[games]]
+title = "Tomb Raider I"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-i.jpg"
+
+[[games]]
+title = "Tomb Raider II"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-ii.jpg"
+
+[[games]]
+title = "Tomb Raider III"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-iii.jpg"
+
+[[games]]
+title = "Tomb Raider IV: The Last Revelation"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-iv-the-last-revelation.jpg"
+
+[[games]]
+title = "Tomb Raider V: Chronicles"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-v-chronicles.jpg"
+
+[[games]]
+title = "Tomb Raider VI: The Angel of Darkness"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tomb-raider-vi-the-angel-of-darkness.jpg"
+
+[[games]]
+title = "Mad Max"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/mad-max.jpg"
+
+[[games]]
+title = "Just Cause"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/just-cause.jpg"
+
+[[games]]
+title = "Just Cause 2 - Complete Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/just-cause-2-complete-edition.jpg"
+
+[[games]]
+title = "Sleeping Dogs: Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/sleeping-dogs-definitive-edition.jpg"
+
+[[games]]
+title = "Outlast"
+platform = "GOG"
+status = "playing"
+cover = "/images/games/outlast.jpg"
+
+[[games]]
+title = "Outlast 2"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/outlast-2.jpg"
+
+[[games]]
+title = "Batman: Arkham Asylum Game of the Year Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/batman-arkham-asylum-game-of-the-year-edition.jpg"
+
+[[games]]
+title = "Batman: Arkham City - Game of the Year Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/batman-arkham-city-game-of-the-year-edition.jpg"
+
+[[games]]
+title = "Batman: Arkham Knight"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/batman-arkham-knight.jpg"
+
+[[games]]
+title = "Batman: Arkham Origins"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/batman-arkham-origins.jpg"
+
+[[games]]
+title = "State of Mind"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/state-of-mind.jpg"
+
+[[games]]
+title = "Alan Wake"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/alan-wake.jpg"
+
+[[games]]
+title = "Darkwood"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/darkwood.jpg"
+
+[[games]]
+title = "Deus Ex GOTY Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/deus-ex-goty-edition.jpg"
+
+[[games]]
+title = "DOOM (2016)"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/doom-2016.jpg"
+
+[[games]]
+title = "DOOM 3"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/doom-3.jpg"
+
+[[games]]
+title = "DOOM 3: BFG Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/doom-3-bfg-edition.jpg"
+
+[[games]]
+title = "DOOM I Enhanced"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/doom-i-enhanced.jpg"
+
+[[games]]
+title = "Master Levels for DOOM II"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/master-levels-for-doom-ii.jpg"
+
+[[games]]
+title = "DOOM II Enhanced"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/doom-ii-enhanced.jpg"
+
+[[games]]
+title = "Fallout"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/fallout.jpg"
+
+[[games]]
+title = "Fallout 2"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/fallout-2.jpg"
+
+[[games]]
+title = "Fallout 3: Game of the Year Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/fallout-3-game-of-the-year-edition.jpg"
+
+[[games]]
+title = "Fallout 4: Game of the Year Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/fallout-4-game-of-the-year-edition.jpg"
+
+[[games]]
+title = "Far Cry"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/far-cry.jpg"
+
+[[games]]
+title = "Far Cry 2: Fortune's Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/far-cry-2-fortune-s-edition.jpg"
+
+[[games]]
+title = "Final Doom: TNT: Evilution"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/final-doom.jpg"
+
+[[games]]
+title = "Final Doom: The Plutonia Experiment"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/final-doom.jpg"
+
+[[games]]
+title = "Mafia II (Classic)"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/mafia-ii-classic.jpg"
+
+[[games]]
+title = "Mafia II: Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/mafia-ii-definitive-edition.jpg"
+
+[[games]]
+title = "Mafia III: Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/mafia-iii-definitive-edition.jpg"
+
+[[games]]
+title = "Mafia: Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/mafia-definitive-edition.jpg"
+
+[[games]]
+title = "METRO 2033 Redux"
+platform = "GOG"
+status = "playing"
+cover = "/images/games/metro-2033-redux.jpg"
+
+[[games]]
+title = "Metro Exodus"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/metro-exodus.jpg"
+
+[[games]]
+title = "METRO Last Light Redux"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/metro-last-light-redux.jpg"
+
+[[games]]
+title = "Quake"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake.jpg"
+
+[[games]]
+title = "Quake 4"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake-4.jpg"
+
+[[games]]
+title = "Quake Enhanced"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake-enhanced.jpg"
+
+[[games]]
+title = "Quake II"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake-ii.jpg"
+
+[[games]]
+title = "Quake II (Original)"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake-ii-original.jpg"
+
+[[games]]
+title = "Quake III Arena"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/quake-iii-arena.jpg"
+
+[[games]]
+title = "Red Faction"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/red-faction.jpg"
+
+[[games]]
+title = "Red Faction: Armageddon"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/red-faction-armageddon.jpg"
+
+[[games]]
+title = "Resident Evil"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/resident-evil.jpg"
+
+[[games]]
+title = "Resident Evil 0"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/resident-evil-0.jpg"
+
+[[games]]
+title = "Resident Evil 2"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/resident-evil-2.jpg"
+
+[[games]]
+title = "Resident Evil 3"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/resident-evil-3.jpg"
+
+[[games]]
+title = "Resident Evil HD REMASTER"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/resident-evil-hd-remaster.jpg"
+
+[[games]]
+title = "The Ultimate Doom"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-ultimate-doom.jpg"
+
+[[games]]
+title = "The Witcher 2: Assassins of Kings Enhanced Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-witcher-2-assassins-of-kings-enhanced-edition.jpg"
+
+[[games]]
+title = "The Witcher 3: Wild Hunt — Remastered"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-witcher-3-wild-hunt-remastered.jpg"
+
+[[games]]
+title = "The Witcher: Enhanced Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-witcher-enhanced-edition.jpg"
+
+[[games]]
+title = "The Elder Scrolls: Arena"
+sort = "The Elder Scrolls I: Arena"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-elder-scrolls-arena.jpg"
+
+[[games]]
+title = "Tom Clancy's Ghost Recon"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-ghost-recon.jpg"
+
+[[games]]
+title = "Tom Clancy's Rainbow Six"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-rainbow-six.jpg"
+
+[[games]]
+title = "Painkiller Black Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/painkiller-black-edition.jpg"
+
+[[games]]
+title = "Painkiller: Overdose"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/painkiller-overdose.jpg"
+
+[[games]]
+title = "Second Sight"
+platform = "GOG"
+status = "completed"
+cover = "/images/games/second-sight.jpg"
+
+[[games]]
+title = "Total Overdose: A Gunslinger's Tale in Mexico"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/total-overdose-a-gunslinger-s-tale-in-mexico.jpg"
+
+[[games]]
+title = "Freedom Fighters"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/freedom-fighters.jpg"
+
+[[games]]
+title = "Hitman 2: Silent Assassin"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/hitman-2-silent-assassin.jpg"
+
+[[games]]
+title = "Hitman 3: Contracts"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/hitman-3-contracts.jpg"
+
+[[games]]
+title = "Hitman: Absolution"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/hitman-absolution.jpg"
+
+[[games]]
+title = "Hitman: Blood Money"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/hitman-blood-money.jpg"
+
+[[games]]
+title = "Hitman: Codename 47"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/hitman-codename-47.jpg"
+
+[[games]]
+title = "I.G.I. 2: Covert Strike"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/i-g-i-2-covert-strike.jpg"
+
+[[games]]
+title = "Watch Dogs"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/watch-dogs.jpg"
+
+[[games]]
+title = "Watch Dogs 2"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/watch-dogs-2.jpg"
+
+[[games]]
+title = "Grand Theft Auto V"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/grand-theft-auto-v.jpg"
+
+[[games]]
+title = "Uncharted: Drake's Fortune"
+platform = "Console"
+status = "completed"
+cover = "/images/games/uncharted-drake-s-fortune.jpg"
+
+[[games]]
+title = "Uncharted 2: Among Thieves"
+platform = "Console"
+status = "completed"
+cover = "/images/games/uncharted-2-among-thieves.jpg"
+
+[[games]]
+title = "Uncharted 3: Drake's Deception"
+platform = "Console"
+status = "completed"
+cover = "/images/games/uncharted-3-drake-s-deception.jpg"
+
+[[games]]
+title = "Uncharted 4: A Thief's End"
+platform = "Console"
+status = "completed"
+cover = "/images/games/uncharted-4-a-thief-s-end.jpg"
+
+[[games]]
+title = "Mass Effect"
+platform = "Console"
+status = "playing"
+cover = "/images/games/mass-effect.jpg"
+
+[[games]]
+title = "Mass Effect 2"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/mass-effect-2.jpg"
+
+[[games]]
+title = "Mass Effect 3"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/mass-effect-3.jpg"
+
+[[games]]
+title = "Need for Speed"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/need-for-speed.jpg"
+
+[[games]]
+title = "Need for Speed Heat"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/need-for-speed-heat.jpg"
+
+[[games]]
+title = "Need for Speed: Hot Pursuit Remastered"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/need-for-speed-hot-pursuit-remastered.jpg"
+
+[[games]]
+title = "The Last of Us Part I"
+platform = "Console"
+status = "completed"
+cover = "/images/games/the-last-of-us-part-i.jpg"
+
+[[games]]
+title = "The Last of Us Part II"
+platform = "Console"
+status = "completed"
+cover = "/images/games/the-last-of-us-part-ii.jpg"
+
+[[games]]
+title = "Far Cry 4"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/far-cry-4.jpg"
+
+[[games]]
+title = "Far Cry 5"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/far-cry-5.jpg"
+
+[[games]]
+title = "Gears of War"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/gears-of-war.jpg"
+
+[[games]]
+title = "Crysis"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/crysis.jpg"
+
+[[games]]
+title = "Crysis Warhead"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/crysis-warhead.jpg"
+
+[[games]]
+title = "Crysis 2"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/crysis-2.jpg"
+
+[[games]]
+title = "Crysis 3"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/crysis-3.jpg"
+
+[[games]]
+title = "Tom Clancy's Splinter Cell: Pandora Tomorrow"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-splinter-cell-pandora-tomorrow.jpg"
+
+[[games]]
+title = "Tom Clancy's Splinter Cell: Chaos Theory"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-splinter-cell-chaos-theory.jpg"
+
+[[games]]
+title = "Tom Clancy's Splinter Cell: Double Agent"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-splinter-cell-double-agent.jpg"
+
+[[games]]
+title = "Tom Clancy's Splinter Cell: Blacklist"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/tom-clancy-s-splinter-cell-blacklist.jpg"
+
+[[games]]
+title = "Wolfenstein: The New Order"
+platform = "Console"
+status = "completed"
+cover = "/images/games/wolfenstein-the-new-order.jpg"
+
+
+[[games]]
+title = "The Elder Scrolls II: Daggerfall"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/the-elder-scrolls-ii-daggerfall.jpg"
+
+[[games]]
+title = "The Elder Scrolls III: Morrowind"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/the-elder-scrolls-iii-morrowind.jpg"
+
+[[games]]
+title = "The Elder Scrolls IV: Oblivion"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/the-elder-scrolls-iv-oblivion.jpg"
+
+[[games]]
+title = "The Elder Scrolls V: Skyrim"
+platform = "Disc"
+status = "unplayed"
+cover = "/images/games/the-elder-scrolls-v-skyrim.jpg"
+
+[[games]]
+title = "Ghost of Tsushima"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/ghost-of-tsushima.jpg"
+
+[[games]]
+title = "Grand Theft Auto III – The Definitive Edition"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/grand-theft-auto-iii-the-definitive-edition.jpg"
+
+[[games]]
+title = "Grand Theft Auto: Vice City – The Definitive Edition"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/grand-theft-auto-vice-city-the-definitive-edition.jpg"
+
+[[games]]
+title = "Grand Theft Auto: San Andreas – The Definitive Edition"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/grand-theft-auto-san-andreas-the-definitive-edition.jpg"

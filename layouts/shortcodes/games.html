@@ -1,0 +1,82 @@
+{{- $keyed := slice -}}
+{{- range hugo.Data.games.games | default slice }}{{ $keyed = $keyed | append (merge . (dict "sortkey" (lower (.sort | default .title)))) }}{{ end -}}
+{{- $all := sort $keyed "sortkey" -}}
+{{- $labels := dict "unplayed" "not played" "playing" "playing" "played" "played" "completed" "completed" -}}
+{{- $order := slice "playing" "completed" "played" "unplayed" -}}
+<style>
+.games-summary { margin: 0.5rem 0 1rem; }
+.games-controls { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1rem; padding: 0.45rem 0.55rem; border: 1px solid var(--border); background: var(--chrome); }
+.games-controls label { white-space: nowrap; }
+.games-controls select { font: inherit; margin-left: 0.3rem; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.game { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--border); background: var(--panel); box-shadow: 3px 3px 0 rgb(var(--border-rgb) / 0.45); transition: transform 0.08s ease, box-shadow 0.08s ease; }
+.game:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgb(var(--border-rgb) / 0.55); }
+.game[hidden] { display: none; }
+.game > a, .game > .game-cover { color: inherit; text-decoration: none; }
+.game-cover { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--chrome); }
+.game-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.game-cover .game-cover-fill { object-fit: cover; filter: blur(14px) brightness(0.7); transform: scale(1.2); }
+.game-cover .game-cover-art { object-fit: contain; }
+.game[data-status="unplayed"] .game-cover img { opacity: 0.6; transition: opacity 0.12s ease; }
+.game[data-status="unplayed"]:hover .game-cover img { opacity: 1; }
+.game-cover .game-cover-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0.6em; text-align: center; font-weight: bold; }
+.game-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; height: 2.5em; margin: 0.5em 0.6em; font-size: 0.68em; font-weight: bold; line-height: 1.25; overflow-wrap: anywhere; }
+.game-meta { display: flex; align-items: center; gap: 0.4em; margin-top: auto; padding: 0.45em 0.6em; border-top: 1px solid rgb(var(--border-rgb) / 0.5); background: var(--chrome); font-family: var(--font-mono); font-size: 0.56em; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em; }
+.game-tag { padding: 0.3em 0.45em; border: 1px solid var(--border); background: var(--panel); white-space: nowrap; }
+.game-status { margin-left: auto; }
+.game-platform { position: absolute; top: 0.5em; left: 0.5em; z-index: 1; display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--font-mono); font-size: 0.56em; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 2px 2px 0 rgb(0 0 0 / 0.35); }
+.game-heart { width: 1.17em; height: 1em; flex: none; image-rendering: pixelated; }
+.game-pad { width: 1.25em; height: 1.25em; margin: -0.2em 0; flex: none; }
+.game-status.st-completed { border-color: rgb(var(--accent-rgb)); background: rgb(var(--accent-rgb)); color: #ffffff; }
+.game-status.st-playing { border-color: rgb(var(--accent-rgb)); background: rgb(var(--accent-rgb) / 0.12); color: rgb(var(--accent-rgb)); }
+.game-status.st-played { background: rgb(var(--accent-rgb) / 0.18); }
+.game-status.st-unplayed { border-color: rgb(var(--border-rgb) / 0.6); color: rgb(var(--text-rgb) / 0.6); }
+</style>
+<p class="games-summary"><strong>{{ len $all }}</strong> games.{{ range $order }}{{ $n := len (where $all "status" .) }}{{ if $n }} {{ index $labels . | humanize }}: <strong>{{ $n }}</strong>.{{ end }}{{ end }}</p>
+{{- if not $all }}
+<p><em>No games listed yet.</em></p>
+{{- else }}
+<form class="games-controls" id="games-controls" hidden onsubmit="return false">
+  <label>Status
+    <select id="games-status">
+      <option value="">All</option>
+      {{- range $order }}<option value="{{ . }}">{{ index $labels . | humanize }}</option>{{ end }}
+    </select>
+  </label>
+</form>
+<ul class="games-grid">
+{{- range $all }}
+{{- $cover := "" }}{{ with .cover }}{{ $cover = cond (hasPrefix . "http") . (relURL .) }}{{ end }}
+{{- $st := .status | default "unplayed" }}
+<li class="game" data-status="{{ $st }}">
+  {{- $art := cond (ne $cover "") (printf "<img class=\"game-cover-fill\" src=\"%s\" alt=\"\" aria-hidden=\"true\" loading=\"lazy\" decoding=\"async\"><img class=\"game-cover-art\" src=\"%s\" alt=\"%s\" loading=\"lazy\" decoding=\"async\">" $cover $cover (.title | htmlEscape)) (printf "<span class=\"game-cover-text\">%s</span>" (.title | htmlEscape)) }}
+  {{- with .link }}<a class="game-cover" href="{{ . }}">{{ else }}<div class="game-cover">{{ end }}{{ $art | safeHTML }}{{ with .platform }}<span class="game-tag game-platform">{{ if eq . "Console" }}<svg class="game-pad" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a3 3 0 0 1-5.1 1.5L14.6 16H9.4l-1.6 1.5A3 3 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7zm0 3v1.5H5.5v1.5H7v1.5h1.5V13H10v-1.5H8.5V10H7zm9 .5a1 1 0 1 0 0 2a1 1 0 0 0 0-2zm2 2a1 1 0 1 0 0 2a1 1 0 0 0 0-2z" fill="currentColor"/></svg>{{ end }}{{ if eq . "Disc" }}<svg class="game-pad" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 7a3 3 0 1 1 0 6a3 3 0 0 1 0-6zm0 2a1 1 0 1 0 0 2a1 1 0 0 0 0-2zM12 4.5A7.5 7.5 0 0 0 4.5 12h2A5.5 5.5 0 0 1 12 6.5v-2z" fill="currentColor" fill-rule="evenodd"/></svg>{{ end }}{{ . }}{{ if eq . "GOG" }}<svg class="game-heart" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-label="GOG is love"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#d8232a"/></svg>{{ end }}</span>{{ end }}{{ if .link }}</a>{{ else }}</div>{{ end }}
+  <div class="game-title" title="{{ .title }}">{{ .title }}</div>
+  <div class="game-meta"><span class="game-tag game-status st-{{ $st }}">{{ index $labels $st }}</span></div>
+</li>
+{{- end }}
+</ul>
+<script>
+(function () {
+  var form = document.getElementById("games-controls");
+  var status = document.getElementById("games-status");
+  var KEY = "games-status";
+
+  function apply() {
+    document.querySelectorAll(".games-grid > .game").forEach(function (g) {
+      g.hidden = !!status.value && g.dataset.status !== status.value;
+    });
+    try { localStorage.setItem(KEY, status.value); } catch (err) {}
+  }
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved && status.querySelector('option[value="' + saved + '"]')) status.value = saved;
+  } catch (err) {}
+
+  status.addEventListener("change", apply);
+  form.hidden = false;
+  apply();
+})();
+</script>
+{{- end }}
