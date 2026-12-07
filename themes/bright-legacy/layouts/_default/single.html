@@ -21,7 +21,7 @@
       </section>
     {{ end }}
 
-    <div class="content-body{{ if .Site.Params.numberedSubtitles }} numbered-subtitles{{ end }}">
+    <div class="content-body{{ if and .Site.Params.numberedSubtitles (ne .Params.numberedSubtitles false) }} numbered-subtitles{{ end }}">
       {{ .Content }}
     </div>
   </article>

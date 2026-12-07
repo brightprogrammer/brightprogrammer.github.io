@@ -1,8 +1,48 @@
 {{ define "main" }}
-  <section class="panel">
-    <h1>404</h1>
-    <p>The page you requested does not exist.</p>
-    <p><a href="{{ "/" | relURL }}">Return to the home page</a></p>
-    <p><a href="{{ "/posts/" | relURL }}">Browse posts</a></p>
+  {{- $posts := where site.RegularPages "Section" "posts" }}
+  {{- $items := slice }}
+  {{- range $posts }}{{ $items = $items | append (dict "t" .Title "u" .RelPermalink "d" (.Description | default "")) }}{{ end }}
+  <section class="panel notfound-panel">
+    <div class="notfound">
+      <img class="notfound-namaste" src="{{ "images/namaste.svg" | relURL }}" alt="Folded hands, namaste" width="112" height="112" />
+      <p class="notfound-greeting" lang="hi">नमस्ते</p>
+      <p class="notfound-code">404</p>
+      <h1>This page doesn't exist</h1>
+      <p>Oops! What you're looking for is not here. It may have moved, or the link may have a typo in it.</p>
+      <p>You can head back to the <a href="{{ "/" | relURL }}">home page</a>, browse <a href="{{ "/posts/" | relURL }}">all posts</a>, or <a href="{{ "/search/" | relURL }}">search</a> for what you were after.</p>
+      {{- with $posts }}
+      <h2>Or try one of these</h2>
+      <ul class="notfound-suggestions" id="notfound-suggestions">
+        {{- range first 5 (shuffle .) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<span>{{ . }}</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      <script>
+      (function () {
+        var posts = {{ $items | jsonify | safeJS }};
+        var list = document.getElementById("notfound-suggestions");
+        if (!list || !posts.length) return;
+        for (var i = posts.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = posts[i]; posts[i] = posts[j]; posts[j] = t;
+        }
+        list.textContent = "";
+        posts.slice(0, 5).forEach(function (p) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = p.u;
+          a.textContent = p.t;
+          li.appendChild(a);
+          if (p.d) {
+            var s = document.createElement("span");
+            s.textContent = p.d;
+            li.appendChild(s);
+          }
+          list.appendChild(li);
+        });
+      })();
+      </script>
+      {{- end }}
+    </div>
   </section>
 {{ end }}

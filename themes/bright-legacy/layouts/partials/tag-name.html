@@ -1,0 +1,6 @@
+{{- $key := lower . -}}
+{{- $name := index (hugo.Data.tag_names | default dict) $key -}}
+{{- if not $name -}}
+  {{- $name = $key | replaceRE "[-_]+" " " | title -}}
+{{- end -}}
+{{- return $name -}}

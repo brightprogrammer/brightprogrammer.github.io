@@ -1,6 +1,7 @@
 +++
 title = "Hall of Fame"
 toc = false
+numberedSubtitles = false
 +++
 
 

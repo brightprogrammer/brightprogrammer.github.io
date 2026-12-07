@@ -128,7 +128,7 @@ terms that are not defined, it's very well understood. Like define the meaning o
 to because whenever you say _1_ everyone is supposed to understand the same thing. This same property
 doesn't hold with daily used human language.
 
-# Read Reasoning Reply
+# Read Reason Reply
 
 The reasoning capabilities after witnessed made me look for ways to make the agent use tool calls.
 How well can the LLM reason about a question, to find a solution given some tools at disposal.

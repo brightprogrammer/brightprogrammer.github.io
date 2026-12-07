@@ -1,6 +1,6 @@
 {{ define "main" }}
   <section class="panel">
-    <h1>{{ .Title }}</h1>
+    <h1>{{ if and (eq .Kind "term") (eq .Data.Plural "tags") }}{{ partial "tag-name.html" .Data.Term }}{{ else }}{{ .Title }}{{ end }}</h1>
     {{ with .Content }}
       <div class="content-body">
         {{ . }}

@@ -1,15 +1,4 @@
 <aside class="sidebar sidebar-right" aria-label="Page sidebar">
-  {{ with .Params.tags }}
-    <section class="sidebar-box">
-      <h2>Tags</h2>
-      <p class="sidebar-tags">
-        {{ range $index, $tag := . }}
-          {{ if gt $index 0 }}, {{ end }}<a href="{{ printf "/tags/%s/" (urlize $tag) | relURL }}">{{ $tag }}</a>
-        {{ end }}
-      </p>
-    </section>
-  {{ end }}
-
   {{ $papers := .Site.Data.recent_papers.papers }}
   <section class="sidebar-box sidebar-papers-box">
     <h2>Recently Read Papers</h2>

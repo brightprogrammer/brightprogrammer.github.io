@@ -11,9 +11,6 @@
 {{ with .Params.tags }}
   <p class="tag-list">
     Tags:
-    {{ range $index, $tag := . }}
-      {{ if gt $index 0 }}, {{ end }}
-      <a href="{{ printf "/tags/%s/" (urlize $tag) | relURL }}">{{ $tag }}</a>
-    {{ end }}
+    {{- range $index, $tag := . }}{{ if gt $index 0 }},{{ end }} <a href="{{ printf "/tags/%s/" (urlize $tag) | relURL }}">{{ partial "tag-name.html" $tag }}</a>{{ end }}
   </p>
 {{ end }}

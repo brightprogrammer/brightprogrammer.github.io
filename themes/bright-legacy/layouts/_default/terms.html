@@ -9,7 +9,7 @@
     <ul class="term-list">
       {{ range .Data.Terms.Alphabetical }}
         <li>
-          <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+          <a href="{{ .Page.RelPermalink }}">{{ if eq $.Data.Plural "tags" }}{{ partial "tag-name.html" .Name }}{{ else }}{{ .Page.Title }}{{ end }}</a>
           <span>({{ .Count }})</span>
         </li>
       {{ end }}

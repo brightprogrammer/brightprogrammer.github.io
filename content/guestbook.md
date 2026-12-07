@@ -1,8 +1,8 @@
 +++
 title = "Guestbook"
+toc = false
+numberedSubtitles = false
 +++
-
-# Guestbook
 
 If you want to sign the guestbook, send an email to
 [admin@brightprogrammer.in](mailto:admin@brightprogrammer.in?subject=Guestbook%20entry).

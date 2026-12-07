@@ -1,4 +1,8 @@
-# My Lists
++++
+title = "My Lists"
+toc = false
+numberedSubtitles = false
++++
 
 ## Blogs
 
