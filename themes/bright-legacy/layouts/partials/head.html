@@ -1,6 +1,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
+<script>
+  (function () {
+    var pref = "auto";
+    try { pref = localStorage.getItem("theme") || sessionStorage.getItem("theme") || "auto"; } catch (e) {}
+    var dark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme-pref", pref);
+  })();
+</script>
+<script src="{{ "js/theme.js" | relURL }}" defer></script>
 
 {{- $title := .Site.Title -}}
 {{- $pageTitle := .Title | default $title -}}
@@ -44,6 +54,9 @@
 <link rel="preload" href="{{ "fonts/cormorant-garamond-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
 
 {{- with readFile "themes/bright-legacy/static/css/site.css" }}
+  <style>{{ . | safeCSS }}</style>
+{{- end }}
+{{- with readFile "themes/bright-legacy/static/css/syntax.css" }}
   <style>{{ . | safeCSS }}</style>
 {{- end }}
 

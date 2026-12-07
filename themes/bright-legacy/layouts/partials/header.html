@@ -16,5 +16,7 @@
       <span class="nav-sep">|</span>
       <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>Search</a>
     {{ end }}
+    <span class="nav-sep theme-toggle-sep" hidden>|</span>
+    <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="Change colour theme">Theme: Auto</button>
   </nav>
 </header>

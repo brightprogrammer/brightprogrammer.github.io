@@ -5,7 +5,7 @@ defaultMarkdownHandler = "goldmark"
   unsafe = true
 
   [markup.highlight]
-  noClasses = true
+  noClasses = false
   style = "friendly"
 
   [markup.tableOfContents]
