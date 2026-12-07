@@ -3,7 +3,8 @@
 # title    : the game's name
 # platform : optional; "GOG" shows a GOG tag, "Console" shows a gamepad tag,
 #            "Disc" shows a disc tag
-# status   : "unplayed" | "playing" | "played" | "completed"
+# status   : "unplayed" | "playing" | "time-pass" | "played" | "completed"
+# emojis   : optional; a list of emojis shown on the cover, for example ["🤩", "😍"]
 # cover    : optional; a file in static/images/games/ (for example "/images/games/name.jpg")
 #            or an image URL. Without it the card shows the title only.
 # link     : optional; a store or info page
@@ -173,6 +174,7 @@ cover = "/images/games/sleeping-dogs-definitive-edition.jpg"
 title = "Outlast"
 platform = "GOG"
 status = "playing"
+emojis = ["🥶", "😱", "💀"]
 cover = "/images/games/outlast.jpg"
 
 [[games]]
@@ -341,6 +343,7 @@ cover = "/images/games/mafia-definitive-edition.jpg"
 title = "METRO 2033 Redux"
 platform = "GOG"
 status = "playing"
+emojis = ["🥶", "🙂"]
 cover = "/images/games/metro-2033-redux.jpg"
 
 [[games]]
@@ -492,6 +495,7 @@ cover = "/images/games/painkiller-overdose.jpg"
 title = "Second Sight"
 platform = "GOG"
 status = "completed"
+emojis = ["🫀", "👌", "😮"]
 cover = "/images/games/second-sight.jpg"
 
 [[games]]
@@ -564,30 +568,35 @@ cover = "/images/games/grand-theft-auto-v.jpg"
 title = "Uncharted: Drake's Fortune"
 platform = "Console"
 status = "completed"
+emojis = ["🤩", "😎", "💪", "🫀", "😍"]
 cover = "/images/games/uncharted-drake-s-fortune.jpg"
 
 [[games]]
 title = "Uncharted 2: Among Thieves"
 platform = "Console"
 status = "completed"
+emojis = ["🤩", "😎", "💪", "🫀", "😍"]
 cover = "/images/games/uncharted-2-among-thieves.jpg"
 
 [[games]]
 title = "Uncharted 3: Drake's Deception"
 platform = "Console"
 status = "completed"
+emojis = ["🤩", "😎", "💪", "🫀", "😍"]
 cover = "/images/games/uncharted-3-drake-s-deception.jpg"
 
 [[games]]
 title = "Uncharted 4: A Thief's End"
 platform = "Console"
 status = "completed"
+emojis = ["🤩", "😎", "💪", "🫀", "😍"]
 cover = "/images/games/uncharted-4-a-thief-s-end.jpg"
 
 [[games]]
 title = "Mass Effect"
 platform = "Console"
 status = "playing"
+emojis = ["🙂"]
 cover = "/images/games/mass-effect.jpg"
 
 [[games]]
@@ -605,31 +614,36 @@ cover = "/images/games/mass-effect-3.jpg"
 [[games]]
 title = "Need for Speed"
 platform = "Console"
-status = "unplayed"
+status = "time-pass"
+emojis = ["😐"]
 cover = "/images/games/need-for-speed.jpg"
 
 [[games]]
 title = "Need for Speed Heat"
 platform = "Console"
-status = "unplayed"
+status = "time-pass"
+emojis = ["😐"]
 cover = "/images/games/need-for-speed-heat.jpg"
 
 [[games]]
 title = "Need for Speed: Hot Pursuit Remastered"
 platform = "Console"
-status = "unplayed"
+status = "time-pass"
+emojis = ["😐"]
 cover = "/images/games/need-for-speed-hot-pursuit-remastered.jpg"
 
 [[games]]
 title = "The Last of Us Part I"
 platform = "Console"
 status = "completed"
+emojis = ["🥶", "🤩", "😍"]
 cover = "/images/games/the-last-of-us-part-i.jpg"
 
 [[games]]
 title = "The Last of Us Part II"
 platform = "Console"
 status = "completed"
+emojis = ["🥶", "🤩", "😍"]
 cover = "/images/games/the-last-of-us-part-ii.jpg"
 
 [[games]]
@@ -702,6 +716,7 @@ cover = "/images/games/tom-clancy-s-splinter-cell-blacklist.jpg"
 title = "Wolfenstein: The New Order"
 platform = "Console"
 status = "completed"
+emojis = ["🤩"]
 cover = "/images/games/wolfenstein-the-new-order.jpg"
 
 
@@ -752,3 +767,21 @@ title = "Grand Theft Auto: San Andreas – The Definitive Edition"
 platform = "Console"
 status = "unplayed"
 cover = "/images/games/grand-theft-auto-san-andreas-the-definitive-edition.jpg"
+
+[[games]]
+title = "Destiny"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/destiny.jpg"
+
+[[games]]
+title = "Destiny 2"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/destiny-2.jpg"
+
+[[games]]
+title = "Saints Row IV"
+platform = "Console"
+status = "unplayed"
+cover = "/images/games/saints-row-iv.jpg"
