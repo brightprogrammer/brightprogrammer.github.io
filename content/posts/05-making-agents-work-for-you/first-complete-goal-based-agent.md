@@ -1598,8 +1598,9 @@ High, 7.8/10. It covers 11 fixes for out-of-bounds reads and writes, in places l
 printing, the c166 binary parser, magic file loading, UTF-8 and ANSI handling, base64 decoding and the debugger session
 code. Every rizin release up to and including 0.9.1 is affected, and the fixes are in the development branch.
 
-The rest of the patches I'll list once they land upstream too. You can also find this on my [Hall of Fame](/hall-of-fame/)
-page.
+All 32 patches I sent got merged, but only some of them were worth an advisory. The rest went in as regular public
+fixes. That's motivation enough for me to go find more severe bugs! You can also find this on my
+[Hall of Fame](/hall-of-fame/) page.
 
 # Resources
 
