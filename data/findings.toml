@@ -73,6 +73,20 @@ links = [
 ]
 
 [[findings]]
+software = "Rizin"
+kind = "bug"
+title = "The winedbg debug plugin passes a file path to a shell command without escaping it"
+cwe = [78]
+status = "merged"
+credit = "Reporter, Author"
+date = "2026-10-22"
+note = "Not treated as a security issue by the maintainers: rizin can already run shell commands."
+links = [
+  { name = "issue #6952", url = "https://github.com/rizinorg/rizin/issues/6952" },
+  { name = "PR #6954", url = "https://github.com/rizinorg/rizin/pull/6954" },
+]
+
+[[findings]]
 software = "Linux kernel · btrfs"
 kind = "bug"
 title = "Simple quotas misread non-skinny tree blocks and warn on subvolume deletion, snapshots and balance"
