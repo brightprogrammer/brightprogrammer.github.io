@@ -37,3 +37,7 @@ name = "Out-of-bounds Read"
 [787]
 short = "Out-of-bounds Write"
 name = "Out-of-bounds Write"
+
+[362]
+short = "Race Condition"
+name = "Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')"

@@ -177,3 +177,17 @@ links = [
   { name = "patch 2/2", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-3-smish149@asu.edu/" },
   { name = "series", url = "https://lore.kernel.org/linux-btrfs/20261105214738.111967-1-smish149@asu.edu/" },
 ]
+
+[[findings]]
+software = "Linux kernel · KVM"
+kind = "bug"
+title = "A preempted dirty-ring push is overwritten, so userspace stops harvesting and misses every later dirty page"
+cwe = [362]
+status = "in-next"
+credit = "Author"
+date = "2026-11-23"
+note = "\"KVM: Disable preemption while pushing to the dirty ring\". If the vCPU task is preempted mid-push, the steal-time or Xen runstate update pushes to the same ring; the interrupted push then overwrites that entry and leaves a hole, so a VMM using the dirty ring (live migration, snapshot restore) loses all later dirty pages. Reviewed-by: James Houghton; applied by Sean Christopherson to kvm-x86 generic. Fixes fb04a1eddb1a; Cc stable."
+links = [
+  { name = "commit in kvm-x86", url = "https://github.com/kvm-x86/linux/commit/8edb2a45c382c5657172e279c657cd83b8010528" },
+  { name = "patch", url = "https://patch.msgid.link/20261123153238.1036972-2-smish149@asu.edu" },
+]
