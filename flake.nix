@@ -3,10 +3,17 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    # Pinned to the nixpkgs commit that packages Hugo 0.168.0, the version
+    # .github/workflows/hugo.yml (HUGO_VERSION) deploys with. Keep the two in sync.
+    nixpkgs-hugo.url = "github:NixOS/nixpkgs/f95d9da0e8c49f430832000ca0f2ac7beb2c3237";
   };
 
   outputs =
-    { self, nixpkgs }:
+    {
+      self,
+      nixpkgs,
+      nixpkgs-hugo,
+    }:
     let
       systems = [
         "x86_64-linux"
@@ -21,13 +28,7 @@
         system:
         let
           pkgs = import nixpkgs { inherit system; };
-          hugoPkg =
-            if builtins.hasAttr "hugo-extended" pkgs then
-              pkgs."hugo-extended"
-            else if builtins.hasAttr "hugoExtended" pkgs then
-              pkgs.hugoExtended
-            else
-              pkgs.hugo;
+          hugoPkg = (import nixpkgs-hugo { inherit system; }).hugo;
         in
         {
           default = pkgs.mkShell {
