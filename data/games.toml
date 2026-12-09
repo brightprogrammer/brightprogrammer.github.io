@@ -553,6 +553,24 @@ status = "unplayed"
 cover = "/images/games/beneath-a-steel-sky.jpg"
 
 [[games]]
+title = "Bio Menace"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/bio-menace.jpg"
+
+[[games]]
+title = "Flight of the Amazon Queen"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/flight-of-the-amazon-queen.jpg"
+
+[[games]]
+title = "Tyrian 2000"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/tyrian-2000.jpg"
+
+[[games]]
 title = "Watch Dogs"
 platform = "Console"
 status = "unplayed"
