@@ -547,6 +547,12 @@ status = "unplayed"
 cover = "/images/games/i-g-i-2-covert-strike.jpg"
 
 [[games]]
+title = "Beneath a Steel Sky"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/beneath-a-steel-sky.jpg"
+
+[[games]]
 title = "Watch Dogs"
 platform = "Console"
 status = "unplayed"
