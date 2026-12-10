@@ -619,8 +619,8 @@ cover = "/images/games/uncharted-4-a-thief-s-end.jpg"
 [[games]]
 title = "Mass Effect"
 platform = "Console"
-status = "playing"
-emojis = ["🙂"]
+status = "completed"
+emojis = ["🤩", "🫀", "😐"]
 cover = "/images/games/mass-effect.jpg"
 
 [[games]]
