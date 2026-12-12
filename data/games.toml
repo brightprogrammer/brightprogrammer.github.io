@@ -619,6 +619,30 @@ status = "unplayed"
 cover = "/images/games/the-evil-within-2.jpg"
 
 [[games]]
+title = "Alien: Isolation - Crew Expendable"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/alien-isolation-crew-expendable.jpg"
+
+[[games]]
+title = "Alien: Isolation - Last Survivor"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/alien-isolation-last-survivor.jpg"
+
+[[games]]
+title = "The Evil Within: The Assignment"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-evil-within-the-assignment.jpg"
+
+[[games]]
+title = "The Evil Within: The Consequence"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-evil-within-the-consequence.jpg"
+
+[[games]]
 title = "Watch Dogs"
 platform = "Console"
 status = "unplayed"
