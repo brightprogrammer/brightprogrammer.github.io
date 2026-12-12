@@ -571,6 +571,54 @@ status = "unplayed"
 cover = "/images/games/tyrian-2000.jpg"
 
 [[games]]
+title = "Alien: Isolation"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/alien-isolation.jpg"
+
+[[games]]
+title = "Dishonored - Definitive Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/dishonored-definitive-edition.jpg"
+
+[[games]]
+title = "Dishonored 2"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/dishonored-2.jpg"
+
+[[games]]
+title = "Dishonored: Death of the Outsider"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/dishonored-death-of-the-outsider.jpg"
+
+[[games]]
+title = "Dragon Age: Origins - Ultimate Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/dragon-age-origins-ultimate-edition.jpg"
+
+[[games]]
+title = "Dying Light: The Following – Enhanced Edition"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/dying-light-the-following-enhanced-edition.jpg"
+
+[[games]]
+title = "The Evil Within"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-evil-within.jpg"
+
+[[games]]
+title = "The Evil Within 2"
+platform = "GOG"
+status = "unplayed"
+cover = "/images/games/the-evil-within-2.jpg"
+
+[[games]]
 title = "Watch Dogs"
 platform = "Console"
 status = "unplayed"
